@@ -1,4 +1,4 @@
-- 🔭 I’m currently working on [OptiTrade AI](https://github.com/OptiTrade-AI/about-us)
+- 🔭 I’m currently working on [OptiTrade AI](https://github.com/OptiTrade-AI/about-us) & an agentic harness built in rust
 
 - 📫 How to reach me **jjdev@optitrade-ai.com**
 
