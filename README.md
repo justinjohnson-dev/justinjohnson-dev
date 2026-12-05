@@ -8,6 +8,12 @@
   <img src="assets/hero.svg" width="100%" alt="JUSTIN JOHNSON. Software engineer building agentic trading systems, Saint Paul, MN. A terminal types an agent trace: scan, research, thesis and exit plan, nine risk gates, a shadow fill. A ticker tape scrolls live stats from my private repos.">
 </p>
 
+<!--ANNUAL-->
+
+<img src="assets/annual/2026.svg" width="100%" alt="Annual report, fiscal year 2026 (preliminary, year to date): 1,049 contributions, 457,901 lines shipped, (110,031) lines retired, 287+ pull requests merged.">
+
+<!--/ANNUAL-->
+
 <samp>▌ OPEN POSITIONS · 3 private repos · aggregates only</samp>
 
 <img src="assets/positions/hrns.svg" width="100%" alt="$HRNS trading-harness, shadow mode. A self-hosted Rust agent harness for trading: the LLM researches and proposes, a deterministic risk engine with no LLM decides. 13 crates, about 30.8k lines of Rust, 247 tests, 9 risk gates, 15 agent tools of which one can act.">
@@ -59,6 +65,8 @@
 
 <img src="assets/heatmap.svg" width="100%" alt="Market map: a treemap of my code by language, sized by bytes and colored by each project's four-week change in lines of code.">
 
+<!--REPORTS--><!--/REPORTS-->
+
 <details>
 <summary><samp>how this README works</samp></summary>
 <br>
@@ -69,4 +77,4 @@
 
 </details>
 
-<p align="center"><sub><samp>Not financial advice. Past commits do not guarantee future commits.<br>Last tick: <!--TICK-->2026-12-05 05:56 UTC<!--/TICK--></samp></sub></p>
+<p align="center"><sub><samp>Not financial advice. Past commits do not guarantee future commits.<br>Last tick: <!--TICK-->2026-12-05 06:10 UTC<!--/TICK--></samp></sub></p>

@@ -4,13 +4,13 @@
 use std::time::Duration;
 
 use anyhow::{Result, anyhow, bail};
-use chrono::{NaiveDate, Utc};
+use chrono::{DateTime, NaiveDate, Utc};
 use serde::Deserialize;
 use serde_json::json;
 
 use crate::model::Calendar;
 
-const QUERY: &str = "query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}";
+const QUERY: &str = "query($login:String!,$from:DateTime,$to:DateTime){user(login:$login){contributionsCollection(from:$from,to:$to){contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}";
 
 #[derive(Deserialize)]
 struct Resp {
@@ -48,8 +48,18 @@ struct Day {
     contribution_count: u32,
 }
 
-/// Errors carry only a status code or a fixed phrase: logs from this repo are public.
+/// The default window: the last year, as on the profile page.
 pub fn fetch(login: &str, token: &str) -> Result<Calendar> {
+    fetch_window(login, token, None)
+}
+
+/// Errors carry only a status code or a fixed phrase: logs from this repo are public.
+/// `range` is at most one year (a GitHub limit).
+pub fn fetch_window(
+    login: &str,
+    token: &str,
+    range: Option<(DateTime<Utc>, DateTime<Utc>)>,
+) -> Result<Calendar> {
     let agent = ureq::Agent::config_builder()
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(30)))
@@ -59,7 +69,10 @@ pub fn fetch(login: &str, token: &str) -> Result<Calendar> {
     let mut resp = agent
         .post("https://api.github.com/graphql")
         .header("Authorization", &format!("Bearer {token}"))
-        .send_json(json!({ "query": QUERY, "variables": { "login": login } }))
+        .send_json(json!({
+            "query": QUERY,
+            "variables": { "login": login, "from": range.map(|r| r.0), "to": range.map(|r| r.1) }
+        }))
         .map_err(|_| anyhow!("network error"))?;
     let status = resp.status().as_u16();
     if status != 200 {

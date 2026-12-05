@@ -2,6 +2,7 @@
 //! system monospace stack, so layout math assumes a 0.6em advance; text that
 //! must line up exactly uses `textLength`.
 
+pub mod annual;
 pub mod arch;
 pub mod card;
 pub mod chart;

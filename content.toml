@@ -62,3 +62,11 @@ tagline = "A private, invite-only family journal: phone-first posts, a shared ph
 stats = ["metadata stripped in the browser", "signed, short-lived media links", "OWASP ASVS L2 self-check"]
 stack = ["Next.js 16", "React 19", "Three.js", "Neon Postgres", "Vercel"]
 private = true
+
+# Annual report ("FORM 10-LOC"). Pinned as a preliminary in December, frozen
+# and pinned as final in January, archived after that. Rewrite the letter in
+# your own words; it is the only free text on the report.
+[annual]
+first_year = 2026
+signature = "J. Johnson, Chief Executive Committer"
+letter = "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. trading-harness put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. Thank you for your continued interest in my commits."

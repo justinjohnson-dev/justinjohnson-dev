@@ -14,6 +14,17 @@ pub struct Content {
     pub profile: Profile,
     pub trace: Vec<TraceLine>,
     pub positions: Vec<Position>,
+    #[serde(default)]
+    pub annual: Option<AnnualCopy>,
+}
+
+/// Copy for the annual report.
+#[derive(Debug, Deserialize)]
+pub struct AnnualCopy {
+    /// First fiscal year to report on; earlier years are never generated.
+    pub first_year: i32,
+    pub letter: String,
+    pub signature: String,
 }
 
 #[derive(Debug, Deserialize)]
