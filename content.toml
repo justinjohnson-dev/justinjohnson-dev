@@ -1,0 +1,72 @@
+# Copy for the $JJDEV terminal, read by generator/. Live numbers come from
+# data/feeds/*.json (pushed by each private repo) and the public contribution
+# calendar. This repo is public: keep private details out of this file.
+
+[profile]
+login = "justinjohnson-dev"
+name = "JUSTIN JOHNSON"
+role = "software engineer · agentic trading systems"
+location = "Saint Paul, MN"
+
+# Typed out in the hero terminal, in order. Illustrative, not a real run.
+[[trace]]
+tag = "$"
+text = "agentd --mode shadow --universe us_equities"
+
+[[trace]]
+tag = "scan"
+text = "price/volume + options-flow funnel → candidates"
+
+[[trace]]
+tag = "agent"
+text = "news · chains · memory → thesis + exit plan"
+
+[[trace]]
+tag = "risk"
+text = "9/9 gates passed · kill switch armed"
+
+[[trace]]
+tag = "fill"
+text = "shadow fill logged · the LLM never touches the order book"
+
+# One card each. `key` names the feed (data/feeds/<key>.json) and the card SVG.
+# tone: amber | green | cyan. private = no dates, no time series, no change figures.
+
+[[positions]]
+key = "hrns"
+ticker = "HRNS"
+name = "trading-harness"
+status = "SHADOW MODE"
+tone = "amber"
+tagline = "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides."
+stats = ["13 crates", "~30.8k lines of Rust", "247 tests", "9 risk gates", "15 agent tools, 1 can act"]
+stack = ["Rust", "Tokio", "axum", "sqlx", "pgvector", "Claude", "Grafana"]
+
+[[positions]]
+key = "opti"
+ticker = "OPTI"
+name = "OptiTrade AI"
+status = "PERSONAL DESK"
+tone = "green"
+tagline = "My rules-based trading desk for options and futures. The math makes the calls; AI explains the results but never picks the trade."
+stats = ["8 strategies", "25 CME futures markets", "Black-Scholes deep scan", "nightly position trackers"]
+stack = ["Next.js 16", "Python", "MongoDB", "Claude", "Fly.io"]
+
+[[positions]]
+key = "nest"
+ticker = "NEST"
+name = "Project Nest"
+status = "INVITE-ONLY"
+tone = "cyan"
+tagline = "A private, invite-only family journal: phone-first posts, a shared photo album and an interactive 3D scene that grows a little every day."
+stats = ["metadata stripped in the browser", "signed, short-lived media links", "OWASP ASVS L2 self-check"]
+stack = ["Next.js 16", "React 19", "Three.js", "Neon Postgres", "Vercel"]
+private = true
+
+# Annual report ("FORM 10-LOC"). Pinned as a preliminary in December, frozen
+# and pinned as final in January, archived after that. Rewrite the letter in
+# your own words; it is the only free text on the report.
+[annual]
+first_year = 2026
+signature = "J. Johnson, Chief Executive Committer"
+letter = "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. trading-harness put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. Thank you for your continued interest in my commits."
