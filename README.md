@@ -63,7 +63,7 @@
 
 <img src="assets/chart.svg" width="100%" alt="$JJX composite chart: weekly candles of total lines (all files) across my public-facing positions, with weekly GitHub contributions as volume and IPO flags where each project started.">
 
-<img src="assets/heatmap.svg" width="100%" alt="Market map: a treemap of my code by language, sized by bytes and colored by each project's four-week change in total lines.">
+<img src="assets/heatmap.svg" width="100%" alt="Market map: a treemap of my code by language, sized by bytes and colored by language, with each project's four-week change in total lines in its header.">
 
 <!--REPORTS--><!--/REPORTS-->
 

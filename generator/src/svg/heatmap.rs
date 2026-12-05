@@ -1,5 +1,6 @@
 //! Finviz-style market map: sectors are positions, tiles are languages sized
-//! by bytes, colored by the position's 4-week change in total lines.
+//! by bytes and filled with GitHub's language colors. Each sector's header
+//! carries its 4-week change in total lines.
 
 use std::fmt::Write as _;
 
@@ -15,23 +16,49 @@ const MAP: Rect = Rect {
     w: 852.0,
     h: 266.0,
 };
-const NEUTRAL: (u8, u8, u8) = (0x41, 0x45, 0x54);
-const GREEN: (u8, u8, u8) = (0x30, 0xcc, 0x5a);
-const RED: (u8, u8, u8) = (0xf6, 0x35, 0x38);
-const PRIVATE: &str = "#2d333b";
-/// Change at which a tile reaches full saturation.
-const FULL: f64 = 6.0;
+/// How far a tile's language color is pulled toward the panel, so a page
+/// of saturated tiles sits in the dark theme.
+const DIM: f64 = 0.2;
 
-pub fn heat(p: f64) -> String {
-    let t = (p.abs() / FULL).min(1.0);
-    let to = if p >= 0.0 { GREEN } else { RED };
-    let mix = |a: u8, b: u8| (a as f64 + (b as f64 - a as f64) * t).round() as u8;
-    format!(
-        "#{:02x}{:02x}{:02x}",
-        mix(NEUTRAL.0, to.0),
-        mix(NEUTRAL.1, to.1),
-        mix(NEUTRAL.2, to.2)
-    )
+fn rgb(hex: &str) -> (f64, f64, f64) {
+    let h = hex.trim_start_matches('#');
+    let c = |i: usize| u8::from_str_radix(&h[i..i + 2], 16).unwrap_or(0) as f64;
+    (c(0), c(2), c(4))
+}
+
+/// A language's GitHub color, dimmed toward the panel.
+pub fn tile_fill(lang: &str) -> String {
+    let (a, b) = (rgb(lang_color(lang)), rgb(PANEL2));
+    let m = |x: f64, y: f64| (x + (y - x) * DIM).round() as u8;
+    format!("#{:02x}{:02x}{:02x}", m(a.0, b.0), m(a.1, b.1), m(a.2, b.2))
+}
+
+/// WCAG relative luminance.
+fn luminance(hex: &str) -> f64 {
+    let lin = |c: f64| {
+        let c = c / 255.0;
+        if c <= 0.03928 {
+            c / 12.92
+        } else {
+            ((c + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let (r, g, b) = rgb(hex);
+    0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+
+/// Light or dark text, whichever contrasts more with the tile.
+pub fn ink(fill: &str) -> &'static str {
+    let l = luminance(fill);
+    let contrast = |other: &str| {
+        let o = luminance(other);
+        (l.max(o) + 0.05) / (l.min(o) + 0.05)
+    };
+    if contrast(BRIGHT) >= contrast(BG) {
+        BRIGHT
+    } else {
+        BG
+    }
 }
 
 pub fn render(v: &View) -> String {
@@ -56,32 +83,16 @@ pub fn render(v: &View) -> String {
         12.0,
         MUTED,
         "",
-        "code by language · color = 4W change in lines",
+        "code by language · header = 4W change in lines",
     );
-    for (i, p) in [-FULL, -FULL / 2.0, 0.0, FULL / 2.0, FULL]
-        .iter()
-        .enumerate()
-    {
-        let x = 686.0 + i as f64 * 38.0;
-        let _ = write!(
-            b,
-            "<rect x=\"{x}\" y=\"20\" width=\"36\" height=\"18\" rx=\"2\" fill=\"{}\"/>",
-            heat(*p)
-        );
-        let label = if *p == 0.0 {
-            "0".to_string()
-        } else {
-            format!("{}{:.0}%", if *p > 0.0 { "+" } else { "" }, p)
-        };
-        b += &text(
-            x + 18.0,
-            33.0,
-            9.5,
-            BRIGHT,
-            "text-anchor=\"middle\"",
-            &label,
-        );
-    }
+    b += &text(
+        876.0,
+        33.0,
+        11.0,
+        MUTED,
+        "text-anchor=\"end\"",
+        "fill = GitHub language color",
+    );
 
     let sectors: Vec<f64> = v.positions.iter().map(|p| p.bytes() as f64).collect();
     let rects = squarify(&sectors, MAP);
@@ -143,15 +154,14 @@ pub fn render(v: &View) -> String {
         if other > 0 {
             tiles.push(("other".into(), other));
         }
-        let fill = pct
-            .map(heat)
-            .unwrap_or_else(|| (if pv.p.private { PRIVATE } else { "#414554" }).to_string());
         let vals: Vec<f64> = tiles.iter().map(|t| t.1 as f64).collect();
         for ((name, bytes), tr) in tiles.iter().zip(squarify(&vals, inner)) {
             let t = tr.inset(1.0);
             if t.w < 1.0 || t.h < 1.0 {
                 continue;
             }
+            let fill = tile_fill(name);
+            let ink = ink(&fill);
             let _ = write!(
                 b,
                 "<g class=\"fi\" style=\"animation-delay:{:.2}s\"><rect x=\"{:.1}\" y=\"{:.1}\" width=\"{:.1}\" height=\"{:.1}\" rx=\"2\" fill=\"{fill}\"/>",
@@ -169,7 +179,7 @@ pub fn render(v: &View) -> String {
                     t.x + 8.0,
                     t.y + 21.0,
                     13.0,
-                    BRIGHT,
+                    ink,
                     "class=\"b\"",
                     &truncate(name, n),
                 );
@@ -177,14 +187,14 @@ pub fn render(v: &View) -> String {
                     t.x + 8.0,
                     t.y + 37.0,
                     11.0,
-                    BRIGHT,
+                    ink,
                     "opacity=\".8\"",
                     &truncate(&fmt_bytes(*bytes), fit(11.0)),
                 );
             } else if t.w >= 34.0 && t.h >= 18.0 {
                 let n = fit(10.0);
                 if n >= 2 {
-                    b += &text(t.x + 5.0, t.y + 13.0, 10.0, BRIGHT, "", &truncate(name, n));
+                    b += &text(t.x + 5.0, t.y + 13.0, 10.0, ink, "", &truncate(name, n));
                 }
             }
             b += "</g>";
@@ -196,7 +206,7 @@ pub fn render(v: &View) -> String {
         10.5,
         MUTED,
         "",
-        "tile area = bytes of source per language (GitHub linguist) · private positions are sized, never colored",
+        "tile area = bytes of source per language (GitHub linguist) · private positions show no change figure",
     );
 
     let mut svg = open(
@@ -225,10 +235,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn heat_scale() {
-        assert_eq!(heat(0.0), "#414554");
-        assert_eq!(heat(FULL * 2.0), "#30cc5a");
-        assert_eq!(heat(-FULL), "#f63538");
+    fn tiles() {
+        // 80% language color, 20% panel.
+        assert_eq!(tile_fill("TypeScript"), "#2c65a5");
+        assert_eq!(tile_fill("unknown"), "#5c646e");
+        // Dark text on light tiles, light text on dark ones.
+        assert_eq!(ink(&tile_fill("JavaScript")), BG);
+        assert_eq!(ink(&tile_fill("Rust")), BG);
+        assert_eq!(ink(&tile_fill("TypeScript")), BRIGHT);
+        assert_eq!(ink(&tile_fill("PowerShell")), BRIGHT);
         assert_eq!(truncate("TypeScript", 5), "Type…");
     }
 }
