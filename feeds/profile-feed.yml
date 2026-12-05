@@ -1,0 +1,105 @@
+# Template, not run here. Each private repo carries a copy as
+# .github/workflows/profile-feed.yml with its own env block.
+#
+# Publishes aggregate stats about the repo it runs in to the public profile
+# README (justinjohnson-dev/justinjohnson-dev). Only counts, weekly line
+# totals and language byte totals leave the repo: no code, file names,
+# commit messages or branch names.
+#
+# Needs one secret, PROFILE_FEED_TOKEN: a fine-grained token that can write
+# Contents on justinjohnson-dev/justinjohnson-dev and nothing else.
+name: profile-feed
+
+on:
+  schedule:
+    - cron: "47 20 * * *" # daily, ahead of the closing-bell render
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: profile-feed
+  cancel-in-progress: false
+
+env:
+  KEY: hrns # feed file in the profile repo: data/feeds/<KEY>.json
+  TICKER: HRNS
+  SERIES: "true" # "false" for private positions: no dates, no weekly series
+  ROUND: "false" # "true" rounds counts down (commits to 50, PRs to 10)
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          path: src
+          persist-credentials: false
+
+      - name: Compute aggregates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd src
+          commits=$(git rev-list --count HEAD)
+          prs=$(gh api graphql \
+            -f query='query($o:String!,$n:String!){repository(owner:$o,name:$n){pullRequests(states:MERGED){totalCount}}}' \
+            -f o="${GITHUB_REPOSITORY%/*}" -f n="${GITHUB_REPOSITORY#*/}" \
+            --jq .data.repository.pullRequests.totalCount)
+          gh api "repos/$GITHUB_REPOSITORY/languages" > ../languages.json
+          rounded=false
+          if [ "$ROUND" = "true" ]; then
+            rounded=true
+            commits=$(( commits / 50 * 50 ))
+            prs=$(( prs / 10 * 10 ))
+          fi
+          jq -c -n --arg t "$TICKER" --argjson c "$commits" --argjson p "$prs" --argjson r "$rounded" \
+            --slurpfile l ../languages.json \
+            '{ticker: $t, commits: $c, prs_merged: $p, rounded: $r, languages: $l[0]}' > ../feed.json
+          if [ "$SERIES" = "true" ]; then
+            # Weekly [sunday_utc, lines_added, lines_deleted], lockfiles excluded.
+            git log --no-merges --numstat --format='@%ct' HEAD | awk '
+              /^@/ { t = substr($0, 2) + 0; w = int((t - 259200) / 604800) * 604800 + 259200; next }
+              NF >= 3 && $1 != "-" {
+                if ($NF ~ /(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|Cargo\.lock|poetry\.lock|uv\.lock|Gemfile\.lock|composer\.lock)$/) next
+                a[w] += $1; d[w] += $2; s[w] = 1
+              }
+              END { for (w in s) print w, a[w], d[w] }' | sort -n \
+              | jq -c -R -s 'split("\n") | map(select(length > 0) | split(" ") | map(tonumber))' > ../weeks.json
+            root=$(git rev-list --max-parents=0 HEAD | tail -n 1)
+            created=$(git show -s --format=%cs "$root")
+            pushed=$(TZ=UTC git show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)
+            jq -c --arg cr "$created" --arg pu "$pushed" --slurpfile w ../weeks.json \
+              '. + {created: $cr, pushed: $pu, weeks: $w[0]}' ../feed.json > ../feed.tmp
+            mv ../feed.tmp ../feed.json
+          fi
+          jq '{ticker, commits, prs_merged, languages: (.languages | length), weeks: ((.weeks // []) | length)}' ../feed.json
+
+      - name: Check out the profile repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: justinjohnson-dev/justinjohnson-dev
+          token: ${{ secrets.PROFILE_FEED_TOKEN }}
+          path: profile
+
+      - name: Publish
+        run: |
+          set -euo pipefail
+          mkdir -p profile/data/feeds
+          cp feed.json "profile/data/feeds/$KEY.json"
+          cd profile
+          git add data/feeds
+          if git diff --cached --quiet; then echo "feed unchanged"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "feed: \$$TICKER"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase && git push -q; then exit 0; fi
+            sleep $(( i * 5 ))
+          done
+          exit 1
