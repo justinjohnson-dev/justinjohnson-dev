@@ -15,6 +15,9 @@ pub struct PosView<'a> {
     pub candles: Vec<Candle>,
     pub last: Option<f64>,
     pub pct4: Option<f64>,
+    /// Last 4 weeks of activity over the project's own average 4 weeks;
+    /// `None` for private positions.
+    pub momentum: Option<f64>,
     /// Languages by bytes, descending.
     pub langs: Vec<(String, u64)>,
 }
@@ -65,15 +68,16 @@ impl<'a> View<'a> {
                 .map(|f| f.languages.iter().map(|(k, v)| (k.clone(), *v)).collect())
                 .unwrap_or_default();
             langs.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
-            let candles = match (&feed, p.private) {
+            let (candles, momentum) = match (&feed, p.private) {
                 (Some(f), false) if !f.weeks.is_empty() => {
                     public_series.push(f.weeks.clone());
                     if let Some(w) = series::first_active_week(&f.weeks) {
                         ipos.push((w, p.ticker.clone()));
                     }
-                    series::candles(&series::merge_weeks(&[&f.weeks], until))
+                    let dense = series::merge_weeks(&[&f.weeks], until);
+                    (series::candles(&dense), series::momentum(&dense, 4))
                 }
-                _ => Vec::new(),
+                _ => (Vec::new(), None),
             };
             let last = candles.last().map(|c| c.close);
             let pct4 = series::pct_change(&candles, 4);
@@ -83,6 +87,7 @@ impl<'a> View<'a> {
                 candles,
                 last,
                 pct4,
+                momentum,
                 langs,
             });
         }

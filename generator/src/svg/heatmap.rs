@@ -1,5 +1,6 @@
 //! Finviz-style market map: sectors are positions, tiles are languages sized
-//! by bytes, colored by the position's 4-week change in total lines.
+//! by bytes, colored by momentum: the last 4 weeks of activity against the
+//! position's own average. Private positions are sized, never colored.
 
 use std::fmt::Write as _;
 
@@ -16,22 +17,76 @@ const MAP: Rect = Rect {
     h: 266.0,
 };
 const NEUTRAL: (u8, u8, u8) = (0x41, 0x45, 0x54);
-const GREEN: (u8, u8, u8) = (0x30, 0xcc, 0x5a);
-const RED: (u8, u8, u8) = (0xf6, 0x35, 0x38);
+// Finviz's deeper shades: a full tile still reads as red or green, and
+// keeps text legible (light on red, dark on green).
+const GREEN: (u8, u8, u8) = (0x2f, 0x9e, 0x4f);
+const RED: (u8, u8, u8) = (0xbf, 0x40, 0x45);
 const PRIVATE: &str = "#2d333b";
-/// Change at which a tile reaches full saturation.
-const FULL: f64 = 6.0;
+/// Momentum at which a tile reaches full color: twice its average activity
+/// for green, half for red. The scale is logarithmic, so 1.41× and 0.71×
+/// sit halfway.
+const FULL: f64 = 2.0;
 
-pub fn heat(p: f64) -> String {
-    let t = (p.abs() / FULL).min(1.0);
-    let to = if p >= 0.0 { GREEN } else { RED };
-    let mix = |a: u8, b: u8| (a as f64 + (b as f64 - a as f64) * t).round() as u8;
+/// Finviz-style fill for a momentum multiple.
+pub fn heat(m: f64) -> String {
+    let t = if m > 0.0 {
+        (m.ln() / FULL.ln()).clamp(-1.0, 1.0)
+    } else {
+        -1.0
+    };
+    let to = if t >= 0.0 { GREEN } else { RED };
+    let mix = |a: u8, b: u8| (a as f64 + (b as f64 - a as f64) * t.abs()).round() as u8;
     format!(
         "#{:02x}{:02x}{:02x}",
         mix(NEUTRAL.0, to.0),
         mix(NEUTRAL.1, to.1),
         mix(NEUTRAL.2, to.2)
     )
+}
+
+/// Header word for a momentum multiple, and its color.
+fn trend(m: f64) -> (&'static str, &'static str) {
+    if m >= 1.2 {
+        ("▲ heating", UP)
+    } else if m <= 1.0 / 1.2 {
+        ("▼ cooling", DOWN)
+    } else {
+        ("● steady", MUTED)
+    }
+}
+
+fn rgb(hex: &str) -> (f64, f64, f64) {
+    let h = hex.trim_start_matches('#');
+    let c = |i: usize| u8::from_str_radix(&h[i..i + 2], 16).unwrap_or(0) as f64;
+    (c(0), c(2), c(4))
+}
+
+/// WCAG relative luminance.
+fn luminance(hex: &str) -> f64 {
+    let lin = |c: f64| {
+        let c = c / 255.0;
+        if c <= 0.03928 {
+            c / 12.92
+        } else {
+            ((c + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let (r, g, b) = rgb(hex);
+    0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+
+/// Light or dark text, whichever contrasts more with the tile.
+pub fn ink(fill: &str) -> &'static str {
+    let l = luminance(fill);
+    let contrast = |other: &str| {
+        let o = luminance(other);
+        (l.max(o) + 0.05) / (l.min(o) + 0.05)
+    };
+    if contrast(BRIGHT) >= contrast(BG) {
+        BRIGHT
+    } else {
+        BG
+    }
 }
 
 pub fn render(v: &View) -> String {
@@ -56,30 +111,31 @@ pub fn render(v: &View) -> String {
         12.0,
         MUTED,
         "",
-        "code by language · color = 4W change in lines",
+        "code by language · color = 4W activity vs its average",
     );
-    for (i, p) in [-FULL, -FULL / 2.0, 0.0, FULL / 2.0, FULL]
-        .iter()
-        .enumerate()
+    for (i, (m, label)) in [
+        (0.5, "0.5×"),
+        (0.71, "0.7×"),
+        (1.0, "avg"),
+        (1.41, "1.4×"),
+        (2.0, "2×"),
+    ]
+    .iter()
+    .enumerate()
     {
         let x = 686.0 + i as f64 * 38.0;
+        let fill = heat(*m);
         let _ = write!(
             b,
-            "<rect x=\"{x}\" y=\"20\" width=\"36\" height=\"18\" rx=\"2\" fill=\"{}\"/>",
-            heat(*p)
+            "<rect x=\"{x}\" y=\"20\" width=\"36\" height=\"18\" rx=\"2\" fill=\"{fill}\"/>"
         );
-        let label = if *p == 0.0 {
-            "0".to_string()
-        } else {
-            format!("{}{:.0}%", if *p > 0.0 { "+" } else { "" }, p)
-        };
         b += &text(
             x + 18.0,
             33.0,
             9.5,
-            BRIGHT,
+            ink(&fill),
             "text-anchor=\"middle\"",
-            &label,
+            label,
         );
     }
 
@@ -116,6 +172,13 @@ pub fn render(v: &View) -> String {
             }
             None => {}
         }
+        if let Some(m) = pv.momentum {
+            let (word, color) = trend(m);
+            let _ = write!(
+                spans,
+                "<tspan fill=\"{MUTED}\"> · </tspan><tspan fill=\"{color}\">{word}</tspan>"
+            );
+        }
         let _ = write!(
             b,
             "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"11\" xml:space=\"preserve\">{spans}</text>",
@@ -143,9 +206,12 @@ pub fn render(v: &View) -> String {
         if other > 0 {
             tiles.push(("other".into(), other));
         }
-        let fill = pct
-            .map(heat)
-            .unwrap_or_else(|| (if pv.p.private { PRIVATE } else { "#414554" }).to_string());
+        let fill = match pv.momentum {
+            Some(m) => heat(m),
+            None if pv.p.private => PRIVATE.to_string(),
+            None => heat(1.0),
+        };
+        let ink = ink(&fill);
         let vals: Vec<f64> = tiles.iter().map(|t| t.1 as f64).collect();
         for ((name, bytes), tr) in tiles.iter().zip(squarify(&vals, inner)) {
             let t = tr.inset(1.0);
@@ -169,7 +235,7 @@ pub fn render(v: &View) -> String {
                     t.x + 8.0,
                     t.y + 21.0,
                     13.0,
-                    BRIGHT,
+                    ink,
                     "class=\"b\"",
                     &truncate(name, n),
                 );
@@ -177,14 +243,14 @@ pub fn render(v: &View) -> String {
                     t.x + 8.0,
                     t.y + 37.0,
                     11.0,
-                    BRIGHT,
+                    ink,
                     "opacity=\".8\"",
                     &truncate(&fmt_bytes(*bytes), fit(11.0)),
                 );
             } else if t.w >= 34.0 && t.h >= 18.0 {
                 let n = fit(10.0);
                 if n >= 2 {
-                    b += &text(t.x + 5.0, t.y + 13.0, 10.0, BRIGHT, "", &truncate(name, n));
+                    b += &text(t.x + 5.0, t.y + 13.0, 10.0, ink, "", &truncate(name, n));
                 }
             }
             b += "</g>";
@@ -196,7 +262,7 @@ pub fn render(v: &View) -> String {
         10.5,
         MUTED,
         "",
-        "tile area = bytes of source per language (GitHub linguist) · private positions are sized, never colored",
+        "tile area = bytes per language (GitHub linguist) · activity = lines added + deleted · private: sized, never colored",
     );
 
     let mut svg = open(
@@ -226,9 +292,21 @@ mod tests {
 
     #[test]
     fn heat_scale() {
-        assert_eq!(heat(0.0), "#414554");
-        assert_eq!(heat(FULL * 2.0), "#30cc5a");
-        assert_eq!(heat(-FULL), "#f63538");
+        assert_eq!(heat(1.0), "#414554");
+        assert_eq!(heat(FULL), "#2f9e4f");
+        assert_eq!(heat(FULL * 3.0), "#2f9e4f");
+        assert_eq!(heat(1.0 / FULL), "#bf4045");
+        assert_eq!(heat(0.0), "#bf4045");
+        // Small moves still tint, short of full color.
+        assert_ne!(heat(1.2), heat(1.0));
+        assert_ne!(heat(1.2), heat(FULL));
+        assert_eq!(trend(1.55).0, "▲ heating");
+        assert_eq!(trend(0.01).0, "▼ cooling");
+        assert_eq!(trend(1.05).0, "● steady");
+        // Light text on neutral and red tiles, dark on green.
+        assert_eq!(ink(&heat(1.0)), BRIGHT);
+        assert_eq!(ink(&heat(0.0)), BRIGHT);
+        assert_eq!(ink(&heat(FULL)), BG);
         assert_eq!(truncate("TypeScript", 5), "Type…");
     }
 }
