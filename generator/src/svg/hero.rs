@@ -281,7 +281,7 @@ fn watchlist(v: &View) -> String {
         10.5,
         MUTED,
         "",
-        "price = lines of code",
+        "price = lines, all files",
     );
     s
 }

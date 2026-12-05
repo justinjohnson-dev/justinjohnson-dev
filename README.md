@@ -61,9 +61,9 @@
 
 <br>
 
-<img src="assets/chart.svg" width="100%" alt="$JJX composite chart: weekly candles of lines of code across my public-facing positions, with weekly GitHub contributions as volume and IPO flags where each project started.">
+<img src="assets/chart.svg" width="100%" alt="$JJX composite chart: weekly candles of total lines (all files) across my public-facing positions, with weekly GitHub contributions as volume and IPO flags where each project started.">
 
-<img src="assets/heatmap.svg" width="100%" alt="Market map: a treemap of my code by language, sized by bytes and colored by each project's four-week change in lines of code.">
+<img src="assets/heatmap.svg" width="100%" alt="Market map: a treemap of my code by language, sized by bytes and colored by each project's four-week change in total lines.">
 
 <!--REPORTS--><!--/REPORTS-->
 
@@ -77,4 +77,4 @@
 
 </details>
 
-<p align="center"><sub><samp>Not financial advice. Past commits do not guarantee future commits.<br>Last tick: <!--TICK-->2026-12-05 06:19 UTC<!--/TICK--></samp></sub></p>
+<p align="center"><sub><samp>Not financial advice. Past commits do not guarantee future commits.<br>Last tick: <!--TICK-->2026-12-05 06:21 UTC<!--/TICK--></samp></sub></p>

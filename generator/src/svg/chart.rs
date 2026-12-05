@@ -1,4 +1,4 @@
-//! $JJX: composite "price" (lines of code across the public positions) as
+//! $JJX: composite "price" (total lines, all files, across the public positions) as
 //! weekly candles, MA(4), contribution volume and IPO flags.
 
 use std::fmt::Write as _;
@@ -238,7 +238,7 @@ fn finish(body: String, css: &str, public: &[String]) -> String {
         W,
         H,
         &format!(
-            "$JJX composite chart: weekly candles of lines of code across {}, with weekly contributions as volume",
+            "$JJX composite chart: weekly candles of total lines (all files) across {}, with weekly contributions as volume",
             public.join(" and ")
         ),
         css,

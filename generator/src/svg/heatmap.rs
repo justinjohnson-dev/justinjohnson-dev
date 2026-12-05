@@ -1,5 +1,5 @@
 //! Finviz-style market map: sectors are positions, tiles are languages sized
-//! by bytes, colored by the position's 4-week change in lines of code.
+//! by bytes, colored by the position's 4-week change in total lines.
 
 use std::fmt::Write as _;
 

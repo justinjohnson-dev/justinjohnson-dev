@@ -177,7 +177,7 @@ fn mini_chart(pv: &PosView) -> String {
         11.0,
         MUTED,
         "letter-spacing=\".5\"",
-        &format!("LoC · {WEEKS}W"),
+        &format!("lines, all files · {WEEKS}W"),
     );
     let c = series::tail(&pv.candles, WEEKS);
     if c.is_empty() {
@@ -265,7 +265,14 @@ pub fn candle(k: &series::Candle, cx: f64, bw: f64, y: &dyn Fn(f64) -> f64, dela
 fn redacted() -> String {
     let (x0, y0, x1, y1) = CHART;
     let mut out = String::new();
-    out += &text(x0, 82.0, 11.0, MUTED, "letter-spacing=\".5\"", "LoC · 26W");
+    out += &text(
+        x0,
+        82.0,
+        11.0,
+        MUTED,
+        "letter-spacing=\".5\"",
+        "lines, all files · 26W",
+    );
     out += &text(
         x1,
         82.0,
