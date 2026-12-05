@@ -80,6 +80,24 @@ pub fn candles(dense: &[[i64; 3]]) -> Vec<Candle> {
         .collect()
 }
 
+/// Activity (lines added + deleted) over the last `n` weeks, as a multiple of
+/// the project's average `n` weeks before that: 1.0 is a normal stretch, 2.0
+/// twice as busy, 0.5 half. `None` without `n` weeks of earlier history or
+/// with no earlier activity.
+pub fn momentum(dense: &[[i64; 3]], n: usize) -> Option<f64> {
+    if n == 0 || dense.len() < 2 * n {
+        return None;
+    }
+    let churn = |w: &[[i64; 3]]| {
+        w.iter()
+            .map(|r| (r[1].max(0) + r[2].abs()) as f64)
+            .sum::<f64>()
+    };
+    let (before, recent) = dense.split_at(dense.len() - n);
+    let avg = churn(before) / before.len() as f64 * n as f64;
+    (avg > 0.0).then(|| churn(recent) / avg)
+}
+
 pub fn tail<T: Clone>(v: &[T], n: usize) -> Vec<T> {
     v[v.len().saturating_sub(n)..].to_vec()
 }
@@ -180,5 +198,23 @@ mod tests {
         assert_eq!(pct_change(&c, 3), None);
         let ma = moving_average(&c, 2);
         assert_eq!(ma, vec![None, Some(100.0), Some(105.0)]);
+    }
+
+    #[test]
+    fn momentum_vs_own_average() {
+        let w = |i: i64, a: i64, d: i64| [i * WEEK, a, d];
+        // 4 weeks at 100 a week, then 4 at 50 + 50: steady.
+        let mut s: Vec<_> = (0..4).map(|i| w(i, 100, 0)).collect();
+        s.extend((4..8).map(|i| w(i, 50, -50)));
+        assert_eq!(momentum(&s, 4), Some(1.0));
+        // Busy recent stretch: twice the average.
+        s.extend((8..12).map(|i| w(i, 200, 0)));
+        assert_eq!(momentum(&s, 4), Some(200.0 * 4.0 / (100.0 * 4.0)));
+        // Too little history, or nothing before the window.
+        assert_eq!(momentum(&s[..6], 4), None);
+        let quiet: Vec<_> = (0..8)
+            .map(|i| w(i, if i < 4 { 0 } else { 10 }, 0))
+            .collect();
+        assert_eq!(momentum(&quiet, 4), None);
     }
 }
