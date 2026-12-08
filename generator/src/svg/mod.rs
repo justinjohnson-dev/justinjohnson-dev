@@ -4,9 +4,8 @@
 
 pub mod annual;
 pub mod arch;
-pub mod card;
+pub mod board;
 pub mod chart;
-pub mod heatmap;
 pub mod hero;
 
 use std::fmt::Write as _;
@@ -110,17 +109,6 @@ pub fn fmt_k(n: f64) -> String {
         format!("{:.1}k", n / 1e3)
     } else {
         format!("{n:.0}")
-    }
-}
-
-pub fn fmt_bytes(b: u64) -> String {
-    let b = b as f64;
-    if b >= 1e6 {
-        format!("{:.2}MB", b / 1e6)
-    } else if b >= 1e3 {
-        format!("{:.0}KB", b / 1e3)
-    } else {
-        format!("{b:.0}B")
     }
 }
 
@@ -232,7 +220,6 @@ mod tests {
         assert_eq!(fmt_k(1_234_567.0), "1.23M");
         assert_eq!(fmt_int(1049), "1,049");
         assert_eq!(fmt_int(100), "100");
-        assert_eq!(fmt_bytes(1_319_441), "1.32MB");
         assert_eq!(fmt_pct(-1.25), "-1.2%");
     }
 

@@ -15,7 +15,6 @@ mod model;
 mod readme;
 mod series;
 mod svg;
-mod treemap;
 mod view;
 
 use std::path::{Path, PathBuf};
@@ -212,15 +211,8 @@ fn render(root: &Path, content: &model::Content, now: DateTime<Utc>) -> Result<(
     let v = view::View::build(content, feeds.clone(), cal.as_ref(), now);
 
     write(root, "assets/hero.svg", &svg::hero::render(&v))?;
-    for pv in &v.positions {
-        write(
-            root,
-            &format!("assets/positions/{}.svg", pv.p.key),
-            &svg::card::render(pv),
-        )?;
-    }
+    write(root, "assets/board.svg", &svg::board::render(&v))?;
     write(root, "assets/chart.svg", &svg::chart::render(&v))?;
-    write(root, "assets/heatmap.svg", &svg::heatmap::render(&v))?;
     write(root, "assets/arch/hrns.svg", &svg::arch::harness())?;
     write(root, "assets/arch/opti.svg", &svg::arch::desk())?;
 

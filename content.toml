@@ -29,7 +29,8 @@ text = "9/9 gates passed · kill switch armed"
 tag = "fill"
 text = "shadow fill logged · the LLM never touches the order book"
 
-# One card each. `key` names the feed (data/feeds/<key>.json) and the card SVG.
+# One row each on the positions board (assets/board.svg); the first is featured.
+# `key` names the feed (data/feeds/<key>.json).
 # tone: amber | green | cyan. private = no dates, no time series, no change figures.
 
 [[positions]]
