@@ -14,7 +14,22 @@
 
 <!--/ANNUAL-->
 
-<samp>▌ OPEN POSITIONS · 3 private repos · aggregates only</samp>
+<samp>▌ OPEN POSITIONS · 4 private repos · aggregates only</samp>
+
+<a href="https://jdjbuilds.dev"><img src="assets/positions/jdj.svg" width="100%" alt="$JDJ jdjbuilds, live site. My portfolio site, built as a code editor: every page is a file, and each project page plays a walkthrough of that system's signal path. Links to jdjbuilds.dev."></a>
+
+<details>
+<summary><samp>$JDJ · how it works</samp></summary>
+<br>
+
+- **Every page is a file.** One manifest drives the Explorer, the tabs, the ⌘K palette and the sitemap, so adding a page means adding one entry.
+- **Walkthroughs you can play.** Each project page sends a packet along the system's signal path; each part lights up as it arrives, and the one step that can act gets a beat of its own.
+- **One rule across the projects.** The model proposes; deterministic code decides.
+- **Checked like a product.** Typecheck, lint and unit tests on every commit, plus Playwright end-to-end tests with axe accessibility checks.
+
+**[Open jdjbuilds.dev →](https://jdjbuilds.dev)**
+
+</details>
 
 <img src="assets/positions/hrns.svg" width="100%" alt="$HRNS trading-harness, shadow mode. A self-hosted Rust agent harness for trading: the LLM researches and proposes, a deterministic risk engine with no LLM decides. 13 crates, about 30.8k lines of Rust, 247 tests, 9 risk gates, 15 agent tools of which one can act.">
 
@@ -77,4 +92,4 @@
 
 </details>
 
-<p align="center"><sub><samp>Not financial advice. Past commits do not guarantee future commits.<br>Last tick: <!--TICK-->2026-12-08 03:08 UTC<!--/TICK--></samp></sub></p>
+<p align="center"><sub><samp>Not financial advice. Past commits do not guarantee future commits.<br>Last tick: <!--TICK-->2026-12-08 04:47 UTC<!--/TICK--></samp></sub></p>
