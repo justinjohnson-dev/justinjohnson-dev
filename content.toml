@@ -33,6 +33,16 @@ text = "shadow fill logged · the LLM never touches the order book"
 # tone: amber | green | cyan. private = no dates, no time series, no change figures.
 
 [[positions]]
+key = "jdj"
+ticker = "JDJ"
+name = "jdjbuilds"
+status = "LIVE SITE"
+tone = "cyan"
+tagline = "My portfolio site, built as a code editor: every page is a file. Each project page plays a walkthrough of that system's signal path."
+stats = ["every page is a file", "⌘K command palette", "playable walkthroughs", "Playwright + axe checks"]
+stack = ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"]
+
+[[positions]]
 key = "hrns"
 ticker = "HRNS"
 name = "trading-harness"
