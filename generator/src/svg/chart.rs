@@ -3,7 +3,7 @@
 
 use std::fmt::Write as _;
 
-use super::card::candle;
+use super::board::candle;
 use super::*;
 use crate::series::{self, month_abbrev};
 use crate::view::View;

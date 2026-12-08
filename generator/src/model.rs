@@ -44,7 +44,7 @@ pub struct TraceLine {
 
 #[derive(Debug, Deserialize)]
 pub struct Position {
-    /// File stem for the feed and the card: `data/feeds/<key>.json`, `assets/positions/<key>.svg`.
+    /// File stem for the feed: `data/feeds/<key>.json`.
     pub key: String,
     pub ticker: String,
     pub name: String,
@@ -98,7 +98,7 @@ pub fn load_content(root: &Path) -> Result<Content> {
     toml::from_str(&text).context("parsing content.toml")
 }
 
-/// Missing or unreadable feeds yield `None` so a card can still render from copy alone.
+/// Missing or unreadable feeds yield `None` so a row can still render from copy alone.
 pub fn load_feed(root: &Path, key: &str) -> Option<Feed> {
     let path = root.join("data/feeds").join(format!("{key}.json"));
     let text = std::fs::read_to_string(path).ok()?;
