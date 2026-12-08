@@ -3,8 +3,9 @@
 //! Inputs, all in the repo: `content.toml` (copy), `data/feeds/*.json`
 //! (aggregates pushed by each private repo) and `data/calendar.json` (the
 //! public contribution calendar, refreshed by `fetch`). Outputs: SVGs under
-//! `assets/` and the `<!--TICK-->`, `<!--ANNUAL-->` and `<!--REPORTS-->`
-//! blocks in README.md. `fetch` also freezes last year's annual report.
+//! `assets/`, the `<!--TICK-->` block in README.md and the `<!--ANNUAL-->` and
+//! `<!--REPORTS-->` blocks in docs/reports.md. `fetch` also freezes last
+//! year's annual report.
 //!
 //! Usage: ticker [all|fetch|render] [--root DIR] [--now RFC3339]
 
@@ -22,6 +23,8 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail};
 use chrono::{DateTime, Datelike, NaiveDate, Utc};
+
+const REPORTS_PAGE: &str = "docs/reports.md";
 
 fn main() -> Result<()> {
     let mut cmd = "all".to_string();
@@ -138,7 +141,8 @@ fn finalize_annual(root: &Path, content: &model::Content, now: DateTime<Utc>, to
     }
 }
 
-/// Renders frozen reports, the December preliminary, and the README blocks.
+/// Renders frozen reports, the December preliminary, and the blocks on the
+/// reports page (`REPORTS_PAGE`, one directory below the repo root).
 fn render_annual(
     root: &Path,
     content: &model::Content,
@@ -184,7 +188,7 @@ fn render_annual(
         };
         if let Some(r) = report {
             pinned = format!(
-                "\n\n<img src=\"assets/annual/{year}.svg\" width=\"100%\" alt=\"{}\">\n\n",
+                "\n\n<img src=\"../assets/annual/{year}.svg\" width=\"100%\" alt=\"{}\">\n\n",
                 svg::esc(&svg::annual::alt(&r))
             );
         }
@@ -193,14 +197,14 @@ fn render_annual(
     if !finals.is_empty() {
         archive += "\n\n<details>\n<summary><samp>annual reports</samp></summary>\n<br>\n\n";
         for y in &finals {
-            archive += &format!("- [Fiscal year {y}](assets/annual/{y}.svg)\n");
+            archive += &format!("- [Fiscal year {y}](../assets/annual/{y}.svg)\n");
         }
         archive += "\n</details>\n\n";
     }
     for (name, body) in [("ANNUAL", pinned), ("REPORTS", archive)] {
         match readme::replace_block(&doc, name, &body) {
             Some(d) => doc = d,
-            None => eprintln!("warn: README.md has no <!--{name}--> block"),
+            None => eprintln!("warn: {REPORTS_PAGE} has no <!--{name}--> block"),
         }
     }
     Ok(doc)
@@ -229,8 +233,16 @@ fn render(root: &Path, content: &model::Content, now: DateTime<Utc>) -> Result<(
     let stamp = now.format("%Y-%m-%d %H:%M UTC").to_string();
     let doc = readme::replace_block(&doc, "TICK", &stamp)
         .context("README.md is missing <!--TICK--><!--/TICK-->")?;
-    let doc = render_annual(root, content, &feeds, cal.as_ref(), now, doc)?;
     std::fs::write(&readme_path, doc)?;
+
+    let reports_path = root.join(REPORTS_PAGE);
+    match std::fs::read_to_string(&reports_path) {
+        Ok(page) => {
+            let page = render_annual(root, content, &feeds, cal.as_ref(), now, page)?;
+            std::fs::write(&reports_path, page)?;
+        }
+        Err(e) => eprintln!("warn: {REPORTS_PAGE}: {e}; annual report not linked"),
+    }
 
     let label = format!(
         "{} · {}",

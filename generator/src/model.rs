@@ -50,8 +50,10 @@ pub struct Position {
     pub name: String,
     pub status: String,
     pub tone: Tone,
+    /// One sentence; the SVG title. The README carries it as real text.
     pub tagline: String,
-    pub stats: Vec<String>,
+    /// Headline tiles on the card: `[figure, label]`, at most four.
+    pub stats: Vec<(String, String)>,
     pub stack: Vec<String>,
     /// Private positions show no dates, no time series and no change figures.
     #[serde(default)]

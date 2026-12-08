@@ -30,6 +30,8 @@ tag = "fill"
 text = "shadow fill logged · the LLM never touches the order book"
 
 # One card each. `key` names the feed (data/feeds/<key>.json) and the card SVG.
+# stats = headline tiles, [figure, label], at most four. The tagline is the SVG
+# title; README.md repeats it as real text under the card, so change both.
 # tone: amber | green | cyan. private = no dates, no time series, no change figures.
 
 [[positions]]
@@ -39,7 +41,7 @@ name = "trading-harness"
 status = "SHADOW MODE"
 tone = "amber"
 tagline = "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides."
-stats = ["13 crates", "~30.8k lines of Rust", "247 tests", "9 risk gates", "15 agent tools, 1 can act"]
+stats = [["247", "tests"], ["9", "risk gates"], ["13", "crates"], ["1 of 15", "tools can act"]]
 stack = ["Rust", "Tokio", "axum", "sqlx", "pgvector", "Claude", "Grafana"]
 
 [[positions]]
@@ -49,7 +51,7 @@ name = "OptiTrade AI"
 status = "PERSONAL DESK"
 tone = "green"
 tagline = "My rules-based trading desk for options and futures. The math makes the calls; AI explains the results but never picks the trade."
-stats = ["8 strategies", "25 CME futures markets", "Black-Scholes deep scan", "nightly position trackers"]
+stats = [["8", "strategies"], ["25", "futures markets"], ["nightly", "position trackers"]]
 stack = ["Next.js 16", "Python", "MongoDB", "Claude", "Fly.io"]
 
 [[positions]]
@@ -59,7 +61,7 @@ name = "Project Nest"
 status = "INVITE-ONLY"
 tone = "cyan"
 tagline = "A private, invite-only family journal: phone-first posts, a shared photo album and an interactive 3D scene that grows a little every day."
-stats = ["metadata stripped in the browser", "signed, short-lived media links", "OWASP ASVS L2 self-check"]
+stats = [["EXIF", "stripped in browser"], ["signed", "short-lived links"], ["ASVS L2", "self-assessed"]]
 stack = ["Next.js 16", "React 19", "Three.js", "Neon Postgres", "Vercel"]
 private = true
 

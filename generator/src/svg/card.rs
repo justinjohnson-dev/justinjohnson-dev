@@ -7,9 +7,9 @@ use crate::series;
 use crate::view::PosView;
 
 const W: f64 = 900.0;
-const H: f64 = 290.0;
+const H: f64 = 250.0;
 const LEFT_W: f64 = 500.0;
-const CHART: (f64, f64, f64, f64) = (556.0, 96.0, 876.0, 204.0); // x0, y0, x1, y1
+const CHART: (f64, f64, f64, f64) = (556.0, 96.0, 876.0, 172.0); // x0, y0, x1, y1
 const WEEKS: usize = 26;
 
 pub fn render(pv: &PosView) -> String {
@@ -54,17 +54,9 @@ pub fn render(pv: &PosView) -> String {
         "<line x1=\"24\" y1=\"58\" x2=\"876\" y2=\"58\" stroke=\"{GRID}\"/>"
     );
 
-    // Left column: tagline, live counts, curated stats, stack chips.
-    let max_chars = (LEFT_W / (CW * 15.0)) as usize;
-    let mut lines = wrap(&p.tagline, max_chars);
-    if lines.len() > 3 {
-        eprintln!("warn: {} tagline wraps past 3 lines; trimming", p.ticker);
-        lines.truncate(3);
-        lines[2].push('…');
-    }
-    for (i, l) in lines.iter().enumerate() {
-        b += &text(28.0, 88.0 + i as f64 * 22.0, 15.0, TEXT, "", l);
-    }
+    // Left column: headline tiles, live counts, stack chips. The tagline is
+    // real text in the README, where a phone can read it.
+    b += &tiles(&p.stats, 28.0, 102.0, p.ticker.as_str());
     if let Some(f) = &pv.feed {
         let mut live = format!(
             "{} PRs merged · {} commits on main",
@@ -76,10 +68,9 @@ pub fn render(pv: &PosView) -> String {
         {
             live += &format!(" · since {}", c.format("%b %Y"));
         }
-        b += &text(28.0, 164.0, 13.0, CYAN, "", &live);
+        b += &text(28.0, 152.0, 13.0, CYAN, "", &live);
     }
-    b += &stat_lines(&p.stats, 28.0, 186.0);
-    b += &chips(&p.stack, 28.0, 218.0, p.ticker.as_str());
+    b += &chips(&p.stack, 28.0, 168.0, p.ticker.as_str());
 
     // Right column.
     if p.private {
@@ -89,7 +80,7 @@ pub fn render(pv: &PosView) -> String {
     }
 
     // Language bar + legend.
-    b += &lang_bar(pv, 28.0, 256.0, 848.0);
+    b += &lang_bar(pv, 28.0, 212.0, 848.0);
 
     let mut svg = open(
         W,
@@ -107,43 +98,23 @@ pub fn render(pv: &PosView) -> String {
     svg
 }
 
-fn stat_lines(stats: &[String], x: f64, y: f64) -> String {
-    let size = 13.0;
-    let max = (LEFT_W / (CW * size)) as usize;
-    let mut rows: Vec<Vec<&str>> = vec![Vec::new()];
-    let mut len = 0;
-    for s in stats {
-        let add = s.chars().count() + if len == 0 { 0 } else { 3 };
-        if len + add > max && len > 0 {
-            rows.push(Vec::new());
-            len = 0;
-        }
-        len += s.chars().count()
-            + if rows.last().unwrap().is_empty() {
-                0
-            } else {
-                3
-            };
-        rows.last_mut().unwrap().push(s);
+/// Up to four headline tiles: a large figure over a small label.
+fn tiles(stats: &[(String, String)], x0: f64, y: f64, ticker: &str) -> String {
+    const MAX: usize = 4;
+    let (fig, lab) = (26.0, 12.0);
+    if stats.len() > MAX {
+        eprintln!("warn: {ticker} has more than {MAX} stats; dropping the rest");
     }
-    if rows.len() > 2 {
-        eprintln!("warn: stats wrap past 2 lines; trimming");
-        rows.truncate(2);
-    }
+    let shown = &stats[..stats.len().min(MAX)];
+    let slot = LEFT_W / shown.len().max(3) as f64;
     let mut out = String::new();
-    for (i, row) in rows.iter().enumerate() {
-        let mut spans = String::new();
-        for (j, s) in row.iter().enumerate() {
-            if j > 0 {
-                let _ = write!(spans, "<tspan fill=\"{MUTED}\"> · </tspan>");
-            }
-            let _ = write!(spans, "<tspan fill=\"{BRIGHT}\">{}</tspan>", esc(s));
+    for (i, (figure, label)) in shown.iter().enumerate() {
+        let x = x0 + i as f64 * slot;
+        if text_w(figure, fig).max(text_w(label, lab)) > slot - 10.0 {
+            eprintln!("warn: {ticker} stat \"{figure} {label}\" is wider than its tile");
         }
-        let _ = write!(
-            out,
-            "<text x=\"{x}\" y=\"{}\" font-size=\"{size}\" xml:space=\"preserve\">{spans}</text>",
-            y + i as f64 * 20.0
-        );
+        out += &text(x, y, fig, BRIGHT, "class=\"b\"", figure);
+        out += &text(x, y + 20.0, lab, MUTED, "", label);
     }
     out
 }
@@ -228,11 +199,11 @@ fn mini_chart(pv: &PosView) -> String {
         let cx = x0 + offset + slot * (i as f64 + 0.5);
         out += &candle(k, cx, slot * 0.62, &y, i as f64 * 0.03);
     }
-    out += &text(x0, 222.0, 10.5, MUTED, "", &c[0].week_label());
+    out += &text(x0, y1 + 18.0, 11.0, MUTED, "", &c[0].week_label());
     out += &text(
         x1,
-        222.0,
-        10.5,
+        y1 + 18.0,
+        11.0,
         MUTED,
         "text-anchor=\"end\"",
         &c[c.len() - 1].week_label(),
@@ -291,12 +262,12 @@ fn redacted() -> String {
         y1 - y0
     );
     // A few redaction bars where a chart would be.
-    for (i, w) in [180.0, 240.0, 130.0].iter().enumerate() {
+    for (i, w) in [180.0, 240.0].iter().enumerate() {
         let _ = write!(
             out,
             "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"{w}\" height=\"9\" rx=\"2\" fill=\"{BORDER}\"/>",
             x0 + 20.0,
-            y0 + 18.0 + i as f64 * 16.0
+            y0 + 12.0 + i as f64 * 15.0
         );
     }
     let cx = (x0 + x1) / 2.0;

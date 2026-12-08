@@ -291,26 +291,7 @@ fn watchlist(v: &View) -> String {
 fn tape(v: &View) -> (String, String) {
     let mut segs: Vec<(String, &'static str)> = Vec::new();
     let sep = |segs: &mut Vec<(String, &'static str)>| segs.push(("   ·   ".into(), BORDER));
-    for p in &v.positions {
-        segs.push((format!("${} ", p.p.ticker), AMBER));
-        if p.p.private {
-            segs.push(("PRIVATE".into(), MUTED));
-        } else {
-            segs.push((p.last.map(fmt_k).unwrap_or_else(|| "—".into()), BRIGHT));
-            if let Some(pc) = p.pct4 {
-                segs.push((format!(" {} {}", arrow(pc), fmt_pct(pc)), move_color(pc)));
-            }
-        }
-        sep(&mut segs);
-    }
-    if let Some(c) = v.composite.last() {
-        segs.push(("$JJX ".into(), AMBER));
-        segs.push((fmt_k(c.close), BRIGHT));
-        if let Some(pc) = v.composite_pct4 {
-            segs.push((format!(" {} {}", arrow(pc), fmt_pct(pc)), move_color(pc)));
-        }
-        sep(&mut segs);
-    }
+    // Per-ticker prices live in the watchlist above; the tape carries the rest.
     if let Some(n) = v.contrib_total {
         segs.push(("CONTRIB ".into(), AMBER));
         segs.push((format!("{}/1Y", fmt_int(n)), BRIGHT));
