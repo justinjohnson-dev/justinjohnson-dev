@@ -11,6 +11,17 @@ const H: f64 = 290.0;
 const LEFT_W: f64 = 500.0;
 const CHART: (f64, f64, f64, f64) = (556.0, 96.0, 876.0, 204.0); // x0, y0, x1, y1
 const WEEKS: usize = 26;
+/// A young position's chart spans only its own history, but never fewer
+/// weeks than this, so a few candles stay readable instead of hugging the
+/// right edge of a 26-week window.
+const MIN_WEEKS: usize = 8;
+/// Widest candle body, so a short window doesn't draw slabs.
+const MAX_BODY: f64 = 16.0;
+
+/// Weeks the mini chart spans for a history of `len` weeks.
+fn window(len: usize) -> usize {
+    len.clamp(MIN_WEEKS, WEEKS)
+}
 
 pub fn render(pv: &PosView) -> String {
     let p = pv.p;
@@ -171,15 +182,16 @@ fn chips(stack: &[String], x0: f64, y: f64, ticker: &str) -> String {
 fn mini_chart(pv: &PosView) -> String {
     let (x0, y0, x1, y1) = CHART;
     let mut out = String::new();
+    let c = series::tail(&pv.candles, WEEKS);
+    let weeks = window(c.len());
     out += &text(
         x0,
         82.0,
         11.0,
         MUTED,
         "letter-spacing=\".5\"",
-        &format!("lines, all files · {WEEKS}W"),
+        &format!("lines, all files · {weeks}W"),
     );
-    let c = series::tail(&pv.candles, WEEKS);
     if c.is_empty() {
         out += &text(
             (x0 + x1) / 2.0,
@@ -222,13 +234,18 @@ fn mini_chart(pv: &PosView) -> String {
             "<line x1=\"{x0}\" y1=\"{gy:.1}\" x2=\"{x1}\" y2=\"{gy:.1}\" stroke=\"{GRID}\" stroke-dasharray=\"3 4\"/>"
         );
     }
-    let slot = (x1 - x0) / WEEKS as f64;
-    let offset = (WEEKS - c.len()) as f64 * slot;
+    let slot = (x1 - x0) / weeks as f64;
+    let offset = (weeks - c.len()) as f64 * slot;
+    let body = (slot * 0.62).min(MAX_BODY);
     for (i, k) in c.iter().enumerate() {
         let cx = x0 + offset + slot * (i as f64 + 0.5);
-        out += &candle(k, cx, slot * 0.62, &y, i as f64 * 0.03);
+        out += &candle(k, cx, body, &y, i as f64 * 0.03);
     }
-    out += &text(x0, 222.0, 10.5, MUTED, "", &c[0].week_label());
+    // First date sits under the first candle, not at the empty left edge,
+    // and is dropped when it would run into the last date.
+    if x1 - (x0 + offset) >= 100.0 {
+        out += &text(x0 + offset, 222.0, 10.5, MUTED, "", &c[0].week_label());
+    }
     out += &text(
         x1,
         222.0,
@@ -370,5 +387,19 @@ impl WeekLabel for series::Candle {
         chrono::DateTime::from_timestamp(self.week, 0)
             .map(|d| d.format("%b %d").to_string())
             .unwrap_or_default()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn window_fits_young_histories() {
+        assert_eq!(window(0), MIN_WEEKS);
+        assert_eq!(window(2), MIN_WEEKS);
+        assert_eq!(window(12), 12);
+        assert_eq!(window(26), WEEKS);
+        assert_eq!(window(80), WEEKS);
     }
 }
