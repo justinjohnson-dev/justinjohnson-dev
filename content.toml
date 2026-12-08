@@ -79,4 +79,4 @@ private = true
 [annual]
 first_year = 2026
 signature = "J. Johnson, Chief Executive Committer"
-letter = "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. trading-harness put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. Thank you for your continued interest in my commits."
+letter = "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. trading-harness put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. In December, jdjbuilds gave the whole portfolio a public home: a site built as a code editor, where every project is a file you can open. Thank you for your continued interest in my commits."
