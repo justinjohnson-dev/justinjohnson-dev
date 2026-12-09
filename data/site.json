@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T03:06:38.981857564Z",
+  "generated_at": "2026-12-09T03:36:51.603025829Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -118,9 +118,9 @@
     ]
   },
   "totals": {
-    "contributions": 1108,
+    "contributions": 1110,
     "commits": 761,
-    "prs_merged": 308,
+    "prs_merged": 318,
     "rounded": true
   },
   "composite": {
@@ -689,7 +689,7 @@
       ],
       [
         1796515200,
-        49
+        51
       ]
     ]
   },
@@ -1463,13 +1463,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-09",
-      "contributions": 1108,
+      "contributions": 1110,
       "longest_streak": 7,
       "active_weeks": 31,
       "weeks_elapsed": 50,
       "lines_added": 483414,
       "lines_deleted": 117376,
-      "prs_merged": 308,
+      "prs_merged": 318,
       "prs_rounded": true,
       "segments": [
         {
@@ -1527,6 +1527,20 @@
           "primary_language": "TypeScript",
           "total_commits": 450,
           "total_prs": 30
+        },
+        {
+          "key": "other",
+          "ticker": "OTHER",
+          "private": false,
+          "listed": null,
+          "lines_added": null,
+          "lines_deleted": null,
+          "commits": 0,
+          "prs_merged": 10,
+          "rounded": false,
+          "primary_language": null,
+          "total_commits": 0,
+          "total_prs": 10
         }
       ],
       "best_week": {
