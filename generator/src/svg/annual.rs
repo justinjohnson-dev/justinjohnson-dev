@@ -282,7 +282,7 @@ pub fn render(r: &Report, copy: &AnnualCopy) -> String {
         13.0,
         INK,
         "font-weight=\"700\"",
-        "Total, public segments",
+        "Total, all segments",
     );
     b += &mono(
         380.0,
@@ -424,8 +424,8 @@ pub fn render(r: &Report, copy: &AnnualCopy) -> String {
     b += &rule(y, 0.8, INK);
     y += 20.0;
     let notes = [
-        "¹ Private segment: counts rounded down; no dates, weekly figures or line counts are disclosed.",
-        "Lines count every file except lockfiles. Totals cover public segments; pull requests include all segments.",
+        "¹ Private segment: counts and yearly line totals, rounded down; no dates or weekly figures are disclosed.",
+        "Lines count every file except lockfiles. $OTHER combines every repo without a row of its own.",
         "Forward-looking statements: none of this is financial advice. Past commits do not guarantee future commits.",
     ];
     for n in notes {
@@ -511,7 +511,7 @@ fn cumulative(r: &Report, x0: f64, y0: f64, x1: f64, y1: f64) -> String {
         12.0,
         FADED,
         "font-style=\"italic\"",
-        &format!("Cumulative net lines, FY{}", r.year),
+        &format!("Cumulative net lines, public segments, FY{}", r.year),
     );
     let (py0, py1) = (y0 + 18.0, y1 - 18.0);
     let _ = write!(

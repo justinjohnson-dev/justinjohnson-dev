@@ -1,6 +1,7 @@
-//! Inputs: hand-written copy (`content.toml`), per-repo feeds pushed by the
-//! private repos (`data/feeds/<key>.json`) and the public contribution
-//! calendar (`data/calendar.json`).
+//! Inputs: hand-written copy (`content.toml`), per-repo feeds pushed by each
+//! repo (`data/feeds/<key>.json`) and the public contribution calendar
+//! (`data/calendar.json`). A feed whose key no position claims has no row of
+//! its own and counts toward the totals only.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -83,6 +84,10 @@ pub struct Feed {
     /// `[week_start_unix, additions, deletions]`, sparse and in any order.
     #[serde(default)]
     pub weeks: Vec<[i64; 3]>,
+    /// `{year: [additions, deletions]}`: yearly line totals, published by a
+    /// repo that withholds its weekly series so its lines still count.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub lines_by_year: BTreeMap<i32, [i64; 2]>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -100,7 +105,10 @@ pub fn load_content(root: &Path) -> Result<Content> {
 
 /// Missing or unreadable feeds yield `None` so a row can still render from copy alone.
 pub fn load_feed(root: &Path, key: &str) -> Option<Feed> {
-    let path = root.join("data/feeds").join(format!("{key}.json"));
+    read_feed(&root.join("data/feeds").join(format!("{key}.json")), key)
+}
+
+fn read_feed(path: &Path, key: &str) -> Option<Feed> {
     let text = std::fs::read_to_string(path).ok()?;
     match serde_json::from_str(&text) {
         Ok(feed) => Some(feed),
@@ -109,6 +117,29 @@ pub fn load_feed(root: &Path, key: &str) -> Option<Feed> {
             None
         }
     }
+}
+
+/// Every feed in `data/feeds` that no position claims, in file-name order.
+/// These repos have no row of their own: they count toward the totals only.
+pub fn load_other_feeds(root: &Path, claimed: &[&str]) -> Vec<Feed> {
+    let Ok(dir) = std::fs::read_dir(root.join("data/feeds")) else {
+        return Vec::new();
+    };
+    let mut paths: Vec<_> = dir
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "json"))
+        .collect();
+    paths.sort();
+    paths
+        .iter()
+        .filter_map(|p| {
+            let key = p.file_stem()?.to_str()?;
+            if claimed.contains(&key) {
+                return None;
+            }
+            read_feed(p, key)
+        })
+        .collect()
 }
 
 pub fn load_calendar(root: &Path) -> Option<Calendar> {

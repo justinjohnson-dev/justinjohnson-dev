@@ -41,6 +41,8 @@ impl PosView<'_> {
 pub struct View<'a> {
     pub content: &'a Content,
     pub positions: Vec<PosView<'a>>,
+    /// Feeds no position claims: in the totals, never on the board.
+    pub others: Vec<Feed>,
     pub composite: Vec<Candle>,
     pub composite_pct4: Option<f64>,
     /// (week, ticker) of each public position's first active week.
@@ -55,6 +57,7 @@ impl<'a> View<'a> {
     pub fn build(
         content: &'a Content,
         feeds: Vec<Option<Feed>>,
+        others: Vec<Feed>,
         cal: Option<&Calendar>,
         now: DateTime<Utc>,
     ) -> Self {
@@ -97,6 +100,7 @@ impl<'a> View<'a> {
         View {
             content,
             positions,
+            others,
             composite,
             composite_pct4,
             ipos,
@@ -109,12 +113,13 @@ impl<'a> View<'a> {
         }
     }
 
-    /// Sum of merged PRs across feeds, with "+" if any count was rounded.
+    /// Sum of merged PRs across every feed, with "+" if any count was rounded.
     pub fn prs_total(&self) -> Option<String> {
         let feeds: Vec<&Feed> = self
             .positions
             .iter()
             .filter_map(|p| p.feed.as_ref())
+            .chain(&self.others)
             .collect();
         if feeds.is_empty() {
             return None;

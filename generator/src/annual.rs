@@ -3,8 +3,10 @@
 //! `data/annual/<year>.json` on the first run of the next year, then rendered
 //! from that file forever.
 //!
-//! Private positions contribute only rounded counts and language bytes: no
-//! line figures, no dates, and never a "best week".
+//! Private positions contribute rounded counts, language bytes and, when
+//! their feed publishes them, yearly line totals: no dates, no weekly
+//! figures, and never a "best week". Feeds that no position claims are folded
+//! into one `OTHER` segment, so the totals cover every repo that reports.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -38,6 +40,9 @@ pub struct Report {
     /// `(week_start, running net lines)` for public positions.
     pub cumulative: Vec<(i64, i64)>,
 }
+
+/// Key of the segment that combines every feed without a position.
+pub const OTHER_KEY: &str = "other";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Segment {
@@ -104,8 +109,29 @@ pub fn longest_streak(days: &[(NaiveDate, u32)]) -> u32 {
 pub struct Inputs<'a> {
     pub content: &'a Content,
     pub feeds: &'a [Option<Feed>],
+    /// Feeds no position claims: counted in the totals, never charted.
+    pub others: &'a [Feed],
     pub days: &'a [(NaiveDate, u32)],
     pub prior: Option<&'a Report>,
+}
+
+/// A feed's lines in the year: summed from its weekly series when it
+/// publishes one, else its yearly totals. `None` when it discloses neither.
+fn year_lines(f: &Feed, year: i32, weeks: &[i64]) -> Option<(i64, i64)> {
+    if f.weeks.is_empty() {
+        return f
+            .lines_by_year
+            .get(&year)
+            .map(|&[a, d]| (a.max(0), d.abs()));
+    }
+    let (mut adds, mut dels) = (0, 0);
+    for &[w, a, d] in &f.weeks {
+        if weeks.contains(&week_start(w)) {
+            adds += a.max(0);
+            dels += d.abs();
+        }
+    }
+    Some((adds, dels))
 }
 
 pub fn compute(inp: &Inputs, year: i32, through: NaiveDate, is_final: bool) -> Report {
@@ -199,7 +225,57 @@ pub fn compute(inp: &Inputs, year: i32, through: NaiveDate, is_final: bool) -> R
             }
             seg.lines_added = Some(adds);
             seg.lines_deleted = Some(dels);
+        } else if let Some(&[a, d]) = f.lines_by_year.get(&year) {
+            // Yearly totals only: nothing here can date or chart the work.
+            seg.lines_added = Some(a.max(0));
+            seg.lines_deleted = Some(d.abs());
         }
+        segments.push(seg);
+    }
+
+    if !inp.others.is_empty() {
+        let base = inp
+            .prior
+            .and_then(|r| r.segments.iter().find(|s| s.key == OTHER_KEY));
+        let mut seg = Segment {
+            key: OTHER_KEY.into(),
+            ticker: "OTHER".into(),
+            // Not a private position: it has no listing to withhold.
+            private: false,
+            listed: None,
+            lines_added: None,
+            lines_deleted: None,
+            commits: 0,
+            prs_merged: 0,
+            rounded: false,
+            primary_language: None,
+            total_commits: 0,
+            total_prs: 0,
+        };
+        let mut bytes: BTreeMap<&str, u64> = BTreeMap::new();
+        for f in inp.others {
+            for (lang, b) in &f.languages {
+                *languages.entry(lang.clone()).or_default() += b;
+                *bytes.entry(lang).or_default() += b;
+            }
+            if let Some((a, d)) = year_lines(f, year, &weeks) {
+                seg.lines_added = Some(seg.lines_added.unwrap_or(0) + a);
+                seg.lines_deleted = Some(seg.lines_deleted.unwrap_or(0) + d);
+            }
+            seg.total_commits += f.commits;
+            seg.total_prs += f.prs_merged;
+            seg.rounded |= f.rounded;
+        }
+        seg.commits = seg
+            .total_commits
+            .saturating_sub(base.map_or(0, |b| b.total_commits));
+        seg.prs_merged = seg
+            .total_prs
+            .saturating_sub(base.map_or(0, |b| b.total_prs));
+        seg.primary_language = bytes
+            .iter()
+            .max_by_key(|(_, b)| **b)
+            .map(|(l, _)| (*l).to_string());
         segments.push(seg);
     }
 
@@ -398,6 +474,7 @@ mod tests {
             &Inputs {
                 content: &c,
                 feeds: &feeds,
+                others: &[],
                 days: &days,
                 prior: Some(&prior),
             },
@@ -429,6 +506,131 @@ mod tests {
         assert_eq!(r.cumulative.first().unwrap().1, 1000);
         assert_eq!(r.cumulative.last().unwrap().1, 1050);
         assert_eq!(r.languages[0].0, "Rust");
+    }
+
+    #[test]
+    fn private_positions_count_yearly_lines_without_dating_them() {
+        let c = content();
+        let private = Feed {
+            ticker: "PRV".into(),
+            commits: 450,
+            prs_merged: 20,
+            rounded: true,
+            lines_by_year: [(2025, [9000, 1000]), (2026, [4000, 1000])].into(),
+            ..Default::default()
+        };
+        let feeds = [None, Some(private)];
+        let r = compute(
+            &Inputs {
+                content: &c,
+                feeds: &feeds,
+                others: &[],
+                days: &[],
+                prior: None,
+            },
+            2026,
+            d(2026, 12, 31),
+            true,
+        );
+        // Only the report year's totals count.
+        let q = &r.segments[0];
+        assert_eq!((q.lines_added, q.lines_deleted), (Some(4000), Some(1000)));
+        assert_eq!((r.lines_added, r.lines_deleted), (4000, 1000));
+        // Still nothing that dates or charts the work.
+        assert!(q.private && q.listed.is_none());
+        assert!(r.best_week.is_none() && r.largest_restructuring.is_none());
+        assert!(r.cumulative.iter().all(|w| w.1 == 0));
+    }
+
+    #[test]
+    fn feeds_without_a_position_fold_into_other() {
+        let c = content();
+        let w = |y, m, day| unix(d(y, m, day));
+        let public = Feed {
+            ticker: "PUB".into(),
+            commits: 10,
+            prs_merged: 2,
+            weeks: vec![[w(2026, 3, 1), 500, 100]],
+            ..Default::default()
+        };
+        // One other repo publishes weeks, one publishes yearly totals only.
+        let charted = Feed {
+            ticker: "AAA".into(),
+            commits: 30,
+            prs_merged: 4,
+            languages: [("Go".to_string(), 700u64)].into(),
+            weeks: vec![[w(2025, 11, 2), 9000, 0], [w(2026, 5, 3), 300, 50]],
+            ..Default::default()
+        };
+        let totals_only = Feed {
+            ticker: "BBB".into(),
+            commits: 100,
+            prs_merged: 10,
+            rounded: true,
+            languages: [("Go".to_string(), 100u64), ("Rust".to_string(), 600u64)].into(),
+            lines_by_year: [(2026, [2000, 1000])].into(),
+            ..Default::default()
+        };
+        let feeds = [Some(public), None];
+        let others = [charted, totals_only];
+        let compute_with = |year: i32, prior: Option<&Report>| {
+            compute(
+                &Inputs {
+                    content: &c,
+                    feeds: &feeds,
+                    others: &others,
+                    days: &[],
+                    prior,
+                },
+                year,
+                d(year, 12, 31),
+                true,
+            )
+        };
+
+        let r = compute_with(2026, None);
+        assert_eq!(r.segments.len(), 2);
+        let o = &r.segments[1];
+        assert_eq!((o.key.as_str(), o.ticker.as_str()), (OTHER_KEY, "OTHER"));
+        // 2026 lines only: 300 + 2,000 added, 50 + 1,000 retired.
+        assert_eq!((o.lines_added, o.lines_deleted), (Some(2300), Some(1050)));
+        assert_eq!((o.commits, o.prs_merged, o.rounded), (130, 14, true));
+        assert_eq!(o.primary_language.as_deref(), Some("Go"));
+        assert!(!o.private && o.listed.is_none());
+        // The totals cover the position and the other repos together.
+        assert_eq!((r.lines_added, r.lines_deleted), (2800, 1150));
+        assert_eq!(r.prs_merged, 16);
+        assert!(r.prs_rounded);
+        assert_eq!(r.languages[0], ("Go".to_string(), 800));
+        // Other repos are never charted or named in the highlights.
+        assert_eq!(r.best_week.as_ref().unwrap().ticker, "PUB");
+        assert_eq!(r.cumulative.last().unwrap().1, 400);
+
+        // Next year, last year's totals are the baseline.
+        let next = compute_with(2027, Some(&r));
+        let o = &next.segments[1];
+        assert_eq!((o.commits, o.prs_merged), (0, 0));
+        assert_eq!((o.total_commits, o.total_prs), (130, 14));
+        // No 2027 lines yet from the repo that publishes weeks; the other has no 2027 total.
+        assert_eq!((o.lines_added, o.lines_deleted), (Some(0), Some(0)));
+    }
+
+    #[test]
+    fn no_other_segment_without_other_feeds() {
+        let c = content();
+        let r = compute(
+            &Inputs {
+                content: &c,
+                feeds: &[None, None],
+                others: &[],
+                days: &[],
+                prior: None,
+            },
+            2026,
+            d(2026, 12, 31),
+            true,
+        );
+        assert!(r.segments.is_empty());
     }
 
     #[test]
