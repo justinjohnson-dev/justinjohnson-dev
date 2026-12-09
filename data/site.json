@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T03:36:51.603025829Z",
+  "generated_at": "2026-12-09T03:41:09.516028843Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -118,9 +118,9 @@
     ]
   },
   "totals": {
-    "contributions": 1110,
-    "commits": 761,
-    "prs_merged": 318,
+    "contributions": 1121,
+    "commits": 765,
+    "prs_merged": 321,
     "rounded": true
   },
   "composite": {
@@ -457,13 +457,13 @@
       [
         1796515200,
         348234.0,
-        373383.0,
-        340889.0,
-        366038.0
+        373391.0,
+        340887.0,
+        366044.0
       ]
     ],
-    "last": 366038.0,
-    "pct4": 6.491526656484107,
+    "last": 366044.0,
+    "pct4": 6.493272237980944,
     "ipos": [
       [
         1795910400,
@@ -689,7 +689,7 @@
       ],
       [
         1796515200,
-        51
+        62
       ]
     ]
   },
@@ -1035,8 +1035,8 @@
         "Fly.io"
       ],
       "private": false,
-      "commits": 248,
-      "prs_merged": 227,
+      "commits": 249,
+      "prs_merged": 228,
       "rounded": false,
       "languages": [
         [
@@ -1069,7 +1069,7 @@
         ]
       ],
       "created": "2026-01-16",
-      "pushed": "2026-12-09T03:05:56Z",
+      "pushed": "2026-12-09T03:40:42Z",
       "candles": [
         [
           1768089600,
@@ -1403,13 +1403,13 @@
         [
           1796515200,
           300734.0,
-          300790.0,
-          300715.0,
-          300771.0
+          300798.0,
+          300713.0,
+          300777.0
         ]
       ],
-      "last": 300771.0,
-      "pct4": 0.13850277172013117
+      "last": 300777.0,
+      "pct4": 0.14050040785071
     },
     {
       "key": "nest",
@@ -1463,13 +1463,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-09",
-      "contributions": 1110,
+      "contributions": 1121,
       "longest_streak": 7,
       "active_weeks": 31,
       "weeks_elapsed": 50,
-      "lines_added": 483414,
-      "lines_deleted": 117376,
-      "prs_merged": 318,
+      "lines_added": 488215,
+      "lines_deleted": 117380,
+      "prs_merged": 321,
       "prs_rounded": true,
       "segments": [
         {
@@ -1505,14 +1505,14 @@
           "ticker": "OPTI",
           "private": false,
           "listed": "2026-01-16",
-          "lines_added": 402078,
-          "lines_deleted": 101307,
-          "commits": 248,
-          "prs_merged": 227,
+          "lines_added": 402086,
+          "lines_deleted": 101309,
+          "commits": 249,
+          "prs_merged": 228,
           "rounded": false,
           "primary_language": "TypeScript",
-          "total_commits": 248,
-          "total_prs": 227
+          "total_commits": 249,
+          "total_prs": 228
         },
         {
           "key": "nest",
@@ -1533,14 +1533,14 @@
           "ticker": "OTHER",
           "private": false,
           "listed": null,
-          "lines_added": null,
-          "lines_deleted": null,
-          "commits": 0,
-          "prs_merged": 10,
+          "lines_added": 4793,
+          "lines_deleted": 2,
+          "commits": 3,
+          "prs_merged": 12,
           "rounded": false,
-          "primary_language": null,
-          "total_commits": 0,
-          "total_prs": 10
+          "primary_language": "JavaScript",
+          "total_commits": 3,
+          "total_prs": 12
         }
       ],
       "best_week": {
@@ -1568,15 +1568,15 @@
         ],
         [
           "JavaScript",
-          370704
+          530380
         ],
         [
           "HTML",
-          255195
+          255620
         ],
         [
           "CSS",
-          56865
+          57018
         ],
         [
           "PowerShell",
@@ -1588,7 +1588,7 @@
         ],
         [
           "Dockerfile",
-          2904
+          3180
         ],
         [
           "Makefile",
@@ -1794,7 +1794,7 @@
         ],
         [
           1796515200,
-          366038
+          366044
         ]
       ]
     },
