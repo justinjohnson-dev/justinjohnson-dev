@@ -10,7 +10,7 @@
 #
 #   feeds/rollout.sh <owner/repo> <key> <TICKER> <series> <round>
 #       Writes the workflow to a `profile-feed` branch in that repo and opens
-#       a pull request. Merging is left to you.
+#       a pull request, assigned to you. Merging is left to you.
 #         key     feed file here: data/feeds/<key>.json (a-z, 0-9, hyphen)
 #         TICKER  label in feed commit messages (A-Z, 0-9; up to 6)
 #         series  true:  the repo's dates and weekly line totals are published,
@@ -186,7 +186,9 @@ Needs the \`$SECRET\` secret in this repo: a token that can write Contents on $P
   url=$(gh pr list --repo "$repo" --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
   if [ -z "$url" ]; then
     url=$(gh pr create --repo "$repo" --base "$default" --head "$BRANCH" \
-      --title "$title" --body "$body")
+      --title "$title" --body "$body" --assignee @me)
+  else
+    gh pr edit "$url" --add-assignee @me >/dev/null
   fi
   echo "$repo: $url"
   has_secret "$repo" || echo "$repo: $SECRET is not set; the workflow fails until you add it: gh secret set $SECRET --repo $repo"

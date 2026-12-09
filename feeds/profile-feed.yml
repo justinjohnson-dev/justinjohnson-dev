@@ -133,12 +133,18 @@ jobs:
           mkdir -p profile/data/feeds
           cp feed.json "profile/data/feeds/$KEY.json"
           cd profile
+          # Set for the checkout, not only for the commit: when the profile
+          # repo has moved on, the pull below replays this commit, and that
+          # needs an identity too.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/feeds
           if git diff --cached --quiet; then echo "feed unchanged"; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -q -m "feed: \$$TICKER"
+          git commit -q -m "feed: \$$TICKER"
           for i in 1 2 3 4 5; do
             if git pull -q --rebase && git push -q; then exit 0; fi
+            # Leave nothing half-replayed for the next try.
+            git rebase --abort 2>/dev/null || true
             sleep $(( i * 5 ))
           done
           exit 1
