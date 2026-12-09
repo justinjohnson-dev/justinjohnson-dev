@@ -27,7 +27,7 @@ pub struct AnnualCopy {
     pub signature: String,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct Profile {
     pub login: String,
     pub name: String,
@@ -36,13 +36,13 @@ pub struct Profile {
 }
 
 /// One line of the illustrative agent trace typed out in the hero.
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct TraceLine {
     pub tag: String,
     pub text: String,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct Position {
     /// File stem for the feed: `data/feeds/<key>.json`.
     pub key: String,
@@ -58,7 +58,7 @@ pub struct Position {
     pub private: bool,
 }
 
-#[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum Tone {
     Amber,

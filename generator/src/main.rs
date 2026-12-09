@@ -5,11 +5,14 @@
 //! public contribution calendar, refreshed by `fetch`). Outputs: SVGs under
 //! `assets/` and the `<!--TICK-->`, `<!--ANNUAL-->` and `<!--REPORTS-->`
 //! blocks in README.md. `fetch` also freezes last year's annual report.
+//! `render` also writes `data/site.json`, the same numbers for the website;
+//! `export` writes only that file (to `--out`) and touches nothing else.
 //!
-//! Usage: ticker [all|fetch|render] [--root DIR] [--now RFC3339]
+//! Usage: ticker [all|fetch|render|export] [--root DIR] [--now RFC3339] [--out FILE]
 
 mod annual;
 mod calendar;
+mod export;
 mod market;
 mod model;
 mod readme;
@@ -26,6 +29,7 @@ fn main() -> Result<()> {
     let mut cmd = "all".to_string();
     let mut root = PathBuf::from(".");
     let mut now = Utc::now();
+    let mut out = None;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
@@ -35,11 +39,26 @@ fn main() -> Result<()> {
                     .context("--now must be RFC 3339")?
                     .with_timezone(&Utc)
             }
-            "all" | "fetch" | "render" => cmd = a,
+            "--out" => out = Some(PathBuf::from(args.next().context("--out needs a path")?)),
+            "all" | "fetch" | "render" | "export" => cmd = a,
             other => bail!("unknown argument {other}"),
         }
     }
+    if out.is_some() && cmd != "export" {
+        bail!("--out only applies to export");
+    }
     let content = model::load_content(&root)?;
+    if cmd == "export" {
+        let path = out.unwrap_or_else(|| root.join(export::PATH));
+        let feeds = load_feeds(&root, &content);
+        let cal = model::load_calendar(&root);
+        export::save(
+            &path,
+            &export::build(&root, &content, &feeds, cal.as_ref(), now),
+        )?;
+        eprintln!("exported: {}", path.display());
+        return Ok(());
+    }
     if cmd != "render" {
         let token = token();
         fetch(&root, &content.profile.login, token.as_deref());
@@ -215,6 +234,10 @@ fn render(root: &Path, content: &model::Content, now: DateTime<Utc>) -> Result<(
     write(root, "assets/chart.svg", &svg::chart::render(&v))?;
     write(root, "assets/arch/hrns.svg", &svg::arch::harness())?;
     write(root, "assets/arch/opti.svg", &svg::arch::desk())?;
+    export::save(
+        &root.join(export::PATH),
+        &export::build(root, content, &feeds, cal.as_ref(), now),
+    )?;
 
     let readme_path = root.join("README.md");
     let doc = std::fs::read_to_string(&readme_path).context("reading README.md")?;
