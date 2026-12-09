@@ -1,7 +1,9 @@
-# Re-renders the profile README at the opening and closing bell.
+# Re-renders the profile README and data/site.json (the numbers the
+# jdjbuilds site reads) at the opening and closing bell, nightly, whenever a
+# repo pushes a feed, and hourly if a figure has changed.
 #
 # This repo is public and holds no secrets. Per-repo numbers arrive as
-# data/feeds/*.json, pushed by each private repo (see feeds/profile-feed.yml).
+# data/feeds/*.json, pushed by each repo (see feeds/profile-feed.yml).
 # The only call made from here is the public contribution calendar.
 #
 # Never add pull_request or pull_request_target triggers to this workflow.
@@ -12,6 +14,7 @@ on:
     - cron: "31 13,14 * * 1-5" # opening bell: 13:30 UTC in EDT, 14:30 UTC in EST
     - cron: "1 20,21 * * 1-5" # closing bell
     - cron: "17 6 * * *" # nightly
+    - cron: "23 * * * *" # hourly sweep: commits only when a figure changed
   workflow_dispatch:
   push:
     branches: [main]
@@ -55,7 +58,11 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: generator/target/release/ticker all --root .
 
+      # The hourly sweep catches contributions no feed announces (reviews,
+      # issues, opened PRs). It commits only when a figure changed, so quiet
+      # hours add nothing to the history. Every other run commits its time.
       - name: Commit
+        if: steps.render.outputs.changed == 'true' || github.event.schedule != '23 * * * *'
         env:
           TOKEN: ${{ github.token }}
           LABEL: ${{ steps.render.outputs.label }}

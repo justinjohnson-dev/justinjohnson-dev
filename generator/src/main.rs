@@ -1,8 +1,9 @@
 //! `ticker`: renders the $JJDEV terminal profile README.
 //!
 //! Inputs, all in the repo: `content.toml` (copy), `data/feeds/*.json`
-//! (aggregates pushed by each private repo) and `data/calendar.json` (the
-//! public contribution calendar, refreshed by `fetch`). Outputs: SVGs under
+//! (aggregates pushed by each repo; one without a position counts toward the
+//! totals only) and `data/calendar.json` (the public contribution calendar,
+//! refreshed by `fetch`). Outputs: SVGs under
 //! `assets/` and the `<!--TICK-->`, `<!--ANNUAL-->` and `<!--REPORTS-->`
 //! blocks in README.md. `fetch` also freezes last year's annual report.
 //! `render` also writes `data/site.json`, the same numbers for the website;
@@ -51,10 +52,11 @@ fn main() -> Result<()> {
     if cmd == "export" {
         let path = out.unwrap_or_else(|| root.join(export::PATH));
         let feeds = load_feeds(&root, &content);
+        let others = load_others(&root, &content);
         let cal = model::load_calendar(&root);
         export::save(
             &path,
-            &export::build(&root, &content, &feeds, cal.as_ref(), now),
+            &export::build(&root, &content, &feeds, &others, cal.as_ref(), now),
         )?;
         eprintln!("exported: {}", path.display());
         return Ok(());
@@ -106,6 +108,12 @@ fn load_feeds(root: &Path, content: &model::Content) -> Vec<Option<model::Feed>>
         .collect()
 }
 
+/// Feeds in `data/feeds` that no position claims.
+fn load_others(root: &Path, content: &model::Content) -> Vec<model::Feed> {
+    let claimed: Vec<&str> = content.positions.iter().map(|p| p.key.as_str()).collect();
+    model::load_other_feeds(root, &claimed)
+}
+
 /// On the first run of a new year, freeze last year's report. Needs a
 /// calendar covering the whole year: a ranged fetch, or the local snapshot if
 /// it already spans Jan 1 to Dec 31. Otherwise it waits for the next run.
@@ -142,10 +150,12 @@ fn finalize_annual(root: &Path, content: &model::Content, now: DateTime<Utc>, to
         return;
     };
     let feeds = load_feeds(root, content);
+    let others = load_others(root, content);
     let prior = annual::load(root, year - 1);
     let inputs = annual::Inputs {
         content,
         feeds: &feeds,
+        others: &others,
         days: &days,
         prior: prior.as_ref(),
     };
@@ -161,6 +171,7 @@ fn render_annual(
     root: &Path,
     content: &model::Content,
     feeds: &[Option<model::Feed>],
+    others: &[model::Feed],
     cal: Option<&model::Calendar>,
     now: DateTime<Utc>,
     mut doc: String,
@@ -189,6 +200,7 @@ fn render_annual(
             let inputs = annual::Inputs {
                 content,
                 feeds,
+                others,
                 days,
                 prior: prior.as_ref(),
             };
@@ -226,25 +238,31 @@ fn render_annual(
 
 fn render(root: &Path, content: &model::Content, now: DateTime<Utc>) -> Result<()> {
     let feeds = load_feeds(root, content);
+    let others = load_others(root, content);
     let cal = model::load_calendar(root);
-    let v = view::View::build(content, feeds.clone(), cal.as_ref(), now);
+    let v = view::View::build(content, feeds.clone(), others.clone(), cal.as_ref(), now);
 
     write(root, "assets/hero.svg", &svg::hero::render(&v))?;
     write(root, "assets/board.svg", &svg::board::render(&v))?;
     write(root, "assets/chart.svg", &svg::chart::render(&v))?;
     write(root, "assets/arch/hrns.svg", &svg::arch::harness())?;
     write(root, "assets/arch/opti.svg", &svg::arch::desk())?;
-    export::save(
-        &root.join(export::PATH),
-        &export::build(root, content, &feeds, cal.as_ref(), now),
-    )?;
+    // Compared with the file already on disk, so the hourly sweep can tell a
+    // run that found new figures from one that only moved the clock.
+    let site_path = root.join(export::PATH);
+    let site = export::build(root, content, &feeds, &others, cal.as_ref(), now);
+    let text = export::to_json(&site)?;
+    let changed = std::fs::read_to_string(&site_path)
+        .ok()
+        .is_none_or(|old| export::figures_changed(&old, &text));
+    export::save(&site_path, &site)?;
 
     let readme_path = root.join("README.md");
     let doc = std::fs::read_to_string(&readme_path).context("reading README.md")?;
     let stamp = now.format("%Y-%m-%d %H:%M UTC").to_string();
     let doc = readme::replace_block(&doc, "TICK", &stamp)
         .context("README.md is missing <!--TICK--><!--/TICK-->")?;
-    let doc = render_annual(root, content, &feeds, cal.as_ref(), now, doc)?;
+    let doc = render_annual(root, content, &feeds, &others, cal.as_ref(), now, doc)?;
     std::fs::write(&readme_path, doc)?;
 
     let label = format!(
@@ -263,8 +281,12 @@ fn render(root: &Path, content: &model::Content, now: DateTime<Utc>) -> Result<(
             .create(true)
             .open(out)?;
         writeln!(f, "label={label}")?;
+        writeln!(f, "changed={changed}")?;
     }
-    eprintln!("rendered: {label}");
+    eprintln!(
+        "rendered: {label} · figures {}",
+        if changed { "changed" } else { "unchanged" }
+    );
     Ok(())
 }
 

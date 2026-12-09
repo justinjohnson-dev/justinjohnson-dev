@@ -60,6 +60,7 @@ pub struct Clock {
 pub struct Totals {
     /// Contributions over the public calendar's window (the last year).
     pub contributions: Option<u64>,
+    /// Across every feed, with or without a position.
     pub commits: u64,
     pub prs_merged: u64,
     /// True when any feed rounded its counts down: show them with a "+".
@@ -113,10 +114,11 @@ pub fn build<'a>(
     root: &Path,
     content: &'a Content,
     feeds: &[Option<Feed>],
+    others: &[Feed],
     cal: Option<&Calendar>,
     now: DateTime<Utc>,
 ) -> Site<'a> {
-    let v = View::build(content, feeds.to_vec(), cal, now);
+    let v = View::build(content, feeds.to_vec(), others.to_vec(), cal, now);
     let positions = v
         .positions
         .iter()
@@ -142,7 +144,7 @@ pub fn build<'a>(
         })
         .collect();
 
-    let pushed: Vec<&Feed> = feeds.iter().flatten().collect();
+    let pushed: Vec<&Feed> = feeds.iter().flatten().chain(others).collect();
     let totals = Totals {
         contributions: v.contrib_total,
         commits: pushed.iter().map(|f| f.commits).sum(),
@@ -158,6 +160,7 @@ pub fn build<'a>(
             let inputs = annual::Inputs {
                 content,
                 feeds,
+                others,
                 days,
                 prior: prior.as_ref(),
             };
@@ -200,12 +203,46 @@ pub fn build<'a>(
     }
 }
 
+/// The file's text: pretty JSON with a trailing newline.
+pub fn to_json(site: &Site) -> Result<String> {
+    Ok(serde_json::to_string_pretty(site)? + "\n")
+}
+
 pub fn save(path: &Path, site: &Site) -> Result<()> {
     if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
         std::fs::create_dir_all(dir)?;
     }
-    std::fs::write(path, serde_json::to_string_pretty(site)? + "\n")
-        .with_context(|| format!("writing {}", path.display()))
+    std::fs::write(path, to_json(site)?).with_context(|| format!("writing {}", path.display()))
+}
+
+/// Drops what moves on every run even when no figure has: the timestamp, the
+/// market clock and the report's "through" date.
+fn without_clock(mut v: serde_json::Value) -> serde_json::Value {
+    if let Some(top) = v.as_object_mut() {
+        top.remove("generated_at");
+        top.remove("market");
+    }
+    if let Some(report) = v
+        .pointer_mut("/annual/preliminary")
+        .and_then(|p| p.as_object_mut())
+    {
+        report.remove("through");
+    }
+    v
+}
+
+/// Whether two versions of the file differ in anything but the clock. An
+/// unreadable version counts as a change, so a bad file is always replaced.
+pub fn figures_changed(old: &str, new: &str) -> bool {
+    let figures = |text: &str| {
+        serde_json::from_str::<serde_json::Value>(text)
+            .ok()
+            .map(without_clock)
+    };
+    match (figures(old), figures(new)) {
+        (Some(a), Some(b)) => a != b,
+        _ => true,
+    }
 }
 
 #[cfg(test)]
@@ -266,6 +303,7 @@ mod tests {
             rounded: false,
             languages: [("Rust".to_string(), 1000)].into(),
             weeks: (0..10).map(|i| [JAN4 + i * 7 * 86_400, 100, -10]).collect(),
+            lines_by_year: [(2026, [5000, 500])].into(),
         }
     }
 
@@ -287,7 +325,7 @@ mod tests {
     #[test]
     fn private_positions_disclose_no_dates_or_series() {
         let (c, feeds, now) = fixture(now());
-        let site = build(Path::new("no-such-root"), &c, &feeds, None, now);
+        let site = build(Path::new("no-such-root"), &c, &feeds, &[], None, now);
         let (p, q) = (&site.positions[0], &site.positions[1]);
         assert!(p.created.is_some() && p.pushed.is_some() && !p.candles.is_empty());
         assert!(p.last.is_some() && p.pct4.is_some());
@@ -313,7 +351,7 @@ mod tests {
     #[test]
     fn publishes_clock_totals_and_annual() {
         let (c, feeds, now) = fixture(now());
-        let site = build(Path::new("no-such-root"), &c, &feeds, None, now);
+        let site = build(Path::new("no-such-root"), &c, &feeds, &[], None, now);
         assert_eq!(site.schema, SCHEMA);
         assert_eq!(site.market.sessions.len(), SESSIONS);
         assert!(site.market.sessions[0].close > now);
@@ -329,17 +367,58 @@ mod tests {
     }
 
     #[test]
+    fn feeds_without_a_position_count_in_the_totals_only() {
+        let (c, feeds, now) = fixture(now());
+        let others = [Feed {
+            commits: 7,
+            prs_merged: 3,
+            ..feed("ZZZ")
+        }];
+        let site = build(Path::new("no-such-root"), &c, &feeds, &others, None, now);
+        assert_eq!(site.totals.commits, 247);
+        assert_eq!(site.totals.prs_merged, 63);
+        // No row, no candles: only the two positions are listed.
+        assert_eq!(site.positions.len(), 2);
+        assert_eq!(site.composite.ipos, vec![(JAN4, "PUB".to_string())]);
+        // Its 2026 lines join the year's total. PUB and ZZZ publish 10 weeks
+        // of 100; private PRV counts by its yearly total alone, 5,000.
+        let report = site.annual.as_ref().unwrap().preliminary.as_ref().unwrap();
+        assert_eq!(report.lines_added, 1000 + 5000 + 1000);
+        assert_eq!(report.segments.last().unwrap().key, annual::OTHER_KEY);
+    }
+
+    #[test]
+    fn a_later_run_with_the_same_figures_is_not_a_change() {
+        let (c, feeds, first) = fixture(now());
+        let text = |now, feeds: &[Option<Feed>]| {
+            to_json(&build(Path::new("no-such-root"), &c, feeds, &[], None, now)).unwrap()
+        };
+        let before = text(first, &feeds);
+        // An hour on: a new timestamp, the same figures.
+        let later = first + chrono::Duration::hours(1);
+        assert_ne!(before, text(later, &feeds));
+        assert!(!figures_changed(&before, &text(later, &feeds)));
+
+        // One more commit is a change.
+        let mut busier = feeds.clone();
+        busier[0].as_mut().unwrap().commits += 1;
+        assert!(figures_changed(&before, &text(first, &busier)));
+        // A file that cannot be read is always replaced.
+        assert!(figures_changed("not json", &before));
+    }
+
+    #[test]
     fn no_preliminary_before_the_first_year() {
         let (c, feeds, _) = fixture(now());
         let early = Utc.with_ymd_and_hms(2025, 12, 5, 6, 0, 0).unwrap();
-        let site = build(Path::new("no-such-root"), &c, &feeds, None, early);
+        let site = build(Path::new("no-such-root"), &c, &feeds, &[], None, early);
         assert!(site.annual.unwrap().preliminary.is_none());
     }
 
     #[test]
     fn saves_pretty_json_with_a_trailing_newline() {
         let (c, feeds, now) = fixture(now());
-        let site = build(Path::new("no-such-root"), &c, &feeds, None, now);
+        let site = build(Path::new("no-such-root"), &c, &feeds, &[], None, now);
         let dir = std::env::temp_dir().join(format!("ticker-export-{}", std::process::id()));
         let path = dir.join("nested").join("site.json");
         save(&path, &site).unwrap();

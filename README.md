@@ -1,6 +1,6 @@
 <!--
   $JJDEV terminal. The SVGs under assets/ are rendered by generator/ (Rust) from
-  content.toml, data/feeds/*.json (aggregates each private repo pushes about itself)
+  content.toml, data/feeds/*.json (aggregates each repo pushes about itself)
   and the public contribution calendar. Edit layout here and copy in content.toml.
 -->
 
@@ -54,8 +54,9 @@
 <summary><samp>how this README works</samp></summary>
 <br>
 
-- Each private repo runs a small workflow ([template](feeds/profile-feed.yml)) that computes aggregates about itself (weekly lines added and deleted, commit and PR counts, bytes per language) and pushes one JSON file to [`data/feeds/`](data/feeds). Nothing else leaves those repos: no code, file names or commit messages.
-- At the opening and closing bell, [a GitHub Action](.github/workflows/tick.yml) builds [`generator/`](generator), a small Rust binary, and re-renders every SVG here. Market status is computed in New York time.
+- Each repo runs a small workflow ([template](feeds/profile-feed.yml)) on every merge and once a day. It computes aggregates about itself (lines added and deleted, commit and PR counts, bytes per language) and pushes one JSON file to [`data/feeds/`](data/feeds). Nothing else leaves those repos: no code, file names or commit messages. A repo that keeps its history private publishes once a month instead, never on a merge, and only rounded totals: every version of a feed stays in this repo's history, so publishing more often would show when the work happened.
+- A repo with a row on the board is a position in [`content.toml`](content.toml). Any other feed counts toward the totals only. [`feeds/rollout.sh`](feeds/rollout.sh) adds the workflow to a repo and lists the repos that lack it.
+- At the opening and closing bell, and whenever a feed arrives, [a GitHub Action](.github/workflows/tick.yml) builds [`generator/`](generator), a small Rust binary, and re-renders every SVG here along with [`data/site.json`](data/site.json), the same numbers for [jdjbuilds.dev](https://jdjbuilds.dev). An hourly run commits only when a figure changed. Market status is computed in New York time.
 - This repo holds no secrets.
 
 </details>
