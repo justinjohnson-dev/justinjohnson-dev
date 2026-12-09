@@ -128,7 +128,7 @@ audit() {
 
 rollout() { # repo key ticker series round
   local repo="$1" key="$2" ticker="$3" series="$4" round="$5"
-  local default base want have sha message body url
+  local default base want have sha title message body url
   [[ "$repo" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ && "$repo" != *..* ]] || die "repo must be owner/name"
   [[ "$key" =~ ^[a-z0-9][a-z0-9-]{0,30}$ ]] || die "key must be lowercase letters, digits and hyphens"
   [[ "$ticker" =~ ^[A-Z0-9]{1,6}$ ]] || die "TICKER must be 1 to 6 capitals or digits"
@@ -153,7 +153,12 @@ rollout() { # repo key ticker series round
     gh api -X POST "repos/$repo/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$base" >/dev/null
   fi
 
-  message="Publish this repo's stats to the profile feed on every merge"
+  if [ "$series" = "true" ]; then
+    title="Publish this repo's stats to the profile feed on every merge"
+  else
+    title="Publish this repo's rounded totals to the profile feed once a month"
+  fi
+  message="$title"
   if [ -n "${COMMIT_TRAILER:-}" ]; then message="$message"$'\n\n'"$COMMIT_TRAILER"; fi
   sha=$(gh api "repos/$repo/contents/$WORKFLOW?ref=$BRANCH" --jq .sha 2>/dev/null || true)
   if [ -n "$sha" ]; then
@@ -181,7 +186,7 @@ Needs the \`$SECRET\` secret in this repo: a token that can write Contents on $P
   url=$(gh pr list --repo "$repo" --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
   if [ -z "$url" ]; then
     url=$(gh pr create --repo "$repo" --base "$default" --head "$BRANCH" \
-      --title "Publish stats to the profile feed on every merge" --body "$body")
+      --title "$title" --body "$body")
   fi
   echo "$repo: $url"
   has_secret "$repo" || echo "$repo: $SECRET is not set; the workflow fails until you add it: gh secret set $SECRET --repo $repo"
