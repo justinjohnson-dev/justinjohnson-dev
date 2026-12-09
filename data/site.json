@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T03:41:34.088668171Z",
+  "generated_at": "2026-12-09T03:42:25.084745899Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -1437,15 +1437,15 @@
       "languages": [
         [
           "TypeScript",
-          1124383
+          1120000
         ],
         [
           "JavaScript",
-          347671
+          340000
         ],
         [
           "CSS",
-          14591
+          10000
         ]
       ],
       "created": null,
@@ -1467,8 +1467,8 @@
       "longest_streak": 7,
       "active_weeks": 31,
       "weeks_elapsed": 50,
-      "lines_added": 488279,
-      "lines_deleted": 117401,
+      "lines_added": 582279,
+      "lines_deleted": 130401,
       "prs_merged": 322,
       "prs_rounded": true,
       "segments": [
@@ -1519,8 +1519,8 @@
           "ticker": "NEST",
           "private": true,
           "listed": null,
-          "lines_added": null,
-          "lines_deleted": null,
+          "lines_added": 60000,
+          "lines_deleted": 13000,
           "commits": 450,
           "prs_merged": 30,
           "rounded": true,
@@ -1533,12 +1533,12 @@
           "ticker": "OTHER",
           "private": false,
           "listed": null,
-          "lines_added": 4793,
+          "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
           "prs_merged": 12,
-          "rounded": false,
-          "primary_language": "JavaScript",
+          "rounded": true,
+          "primary_language": "TypeScript",
           "total_commits": 3,
           "total_prs": 12
         }
@@ -1556,11 +1556,11 @@
       "languages": [
         [
           "TypeScript",
-          6706699
+          7192316
         ],
         [
           "Python",
-          3176202
+          3656202
         ],
         [
           "Rust",
@@ -1568,7 +1568,7 @@
         ],
         [
           "JavaScript",
-          530380
+          522709
         ],
         [
           "HTML",
@@ -1576,7 +1576,7 @@
         ],
         [
           "CSS",
-          57018
+          52427
         ],
         [
           "PowerShell",
