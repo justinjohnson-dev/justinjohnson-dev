@@ -146,11 +146,14 @@ rollout() { # repo key ticker series round
   fi
 
   base=$(gh api "repos/$repo/git/ref/heads/$default" --jq .object.sha)
-  if gh api "repos/$repo/git/ref/heads/$BRANCH" >/dev/null 2>&1; then
-    # Left over from an earlier run: start again from the default branch.
-    gh api -X PATCH "repos/$repo/git/refs/heads/$BRANCH" -f sha="$base" -F force=true >/dev/null
-  else
+  url=$(gh pr list --repo "$repo" --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+  if ! gh api "repos/$repo/git/ref/heads/$BRANCH" >/dev/null 2>&1; then
     gh api -X POST "repos/$repo/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$base" >/dev/null
+  elif [ -z "$url" ]; then
+    # Left over from a pull request that was merged or closed: start again
+    # from the default branch. With one still open the branch is updated in
+    # place, because emptying it would close that pull request.
+    gh api -X PATCH "repos/$repo/git/refs/heads/$BRANCH" -f sha="$base" -F force=true >/dev/null
   fi
 
   if [ "$series" = "true" ]; then
@@ -160,8 +163,12 @@ rollout() { # repo key ticker series round
   fi
   message="$title"
   if [ -n "${COMMIT_TRAILER:-}" ]; then message="$message"$'\n\n'"$COMMIT_TRAILER"; fi
-  sha=$(gh api "repos/$repo/contents/$WORKFLOW?ref=$BRANCH" --jq .sha 2>/dev/null || true)
-  if [ -n "$sha" ]; then
+  # Empty when the file is not there yet. `gh` prints the error body on a
+  # 404, so a failed lookup must not leave that text in the variable.
+  sha=$(gh api "repos/$repo/contents/$WORKFLOW?ref=$BRANCH" --jq .sha 2>/dev/null) || sha=""
+  if [ "$(fetch_workflow "$repo" "$BRANCH")" = "$want" ]; then
+    : # An open pull request already carries this version.
+  elif [ -n "$sha" ]; then
     gh api -X PUT "repos/$repo/contents/$WORKFLOW" -f message="$message" -f branch="$BRANCH" \
       -f content="$(printf '%s\n' "$want" | base64 | tr -d '\n')" -f sha="$sha" >/dev/null
   else
@@ -183,13 +190,15 @@ It publishes aggregate numbers about this repo to the public profile: commit and
 Needs the \`$SECRET\` secret in this repo: a token that can write Contents on $PROFILE_REPO and nothing else."
   if [ -n "${PR_FOOTER:-}" ]; then body="$body"$'\n\n'"$PR_FOOTER"; fi
 
-  url=$(gh pr list --repo "$repo" --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
   if [ -z "$url" ]; then
     url=$(gh pr create --repo "$repo" --base "$default" --head "$BRANCH" \
-      --title "$title" --body "$body" --assignee @me)
-  else
-    gh pr edit "$url" --add-assignee @me >/dev/null
+      --title "$title" --body "$body")
   fi
+  # Assigned to whoever runs this. Through the API, because `gh pr edit`
+  # wants a project scope that a default login does not have.
+  gh api -X POST "repos/$repo/issues/${url##*/}/assignees" \
+    -f "assignees[]=$(gh api user --jq .login)" >/dev/null 2>&1 \
+    || echo "$repo: could not assign the pull request to you" >&2
   echo "$repo: $url"
   has_secret "$repo" || echo "$repo: $SECRET is not set; the workflow fails until you add it: gh secret set $SECRET --repo $repo"
 }
