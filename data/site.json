@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T08:40:52.835127354Z",
+  "generated_at": "2026-12-10T09:03:18.894836397Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -720,15 +720,15 @@
       "languages": [
         [
           "TypeScript",
-          763779
+          610980
         ],
         [
           "CSS",
-          26990
+          26044
         ],
         [
           "JavaScript",
-          3874
+          3813
         ],
         [
           "Shell",
@@ -1044,7 +1044,7 @@
         ],
         [
           "Python",
-          3176202
+          3189320
         ],
         [
           "HTML",
@@ -1555,11 +1555,11 @@
       "languages": [
         [
           "TypeScript",
-          7544197
+          7391398
         ],
         [
           "Python",
-          3656202
+          3669320
         ],
         [
           "Rust",
@@ -1567,7 +1567,7 @@
         ],
         [
           "JavaScript",
-          522751
+          522690
         ],
         [
           "HTML",
@@ -1575,7 +1575,7 @@
         ],
         [
           "CSS",
-          54352
+          53406
         ],
         [
           "PowerShell",
