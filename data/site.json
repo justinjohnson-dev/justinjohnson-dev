@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T03:26:00.572753107Z",
+  "generated_at": "2026-12-10T03:26:39.086903194Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1143,
-    "commits": 770,
-    "prs_merged": 327,
+    "contributions": 1144,
+    "commits": 771,
+    "prs_merged": 328,
     "rounded": true
   },
   "composite": {
@@ -456,13 +456,13 @@
       [
         1796515200,
         348234.0,
-        379893.0,
-        340434.0,
-        372093.0
+        380070.0,
+        336906.0,
+        368742.0
       ]
     ],
-    "last": 372093.0,
-    "pct4": 8.25310931704124,
+    "last": 368742.0,
+    "pct4": 7.278202051058259,
     "ipos": [
       [
         1795910400,
@@ -688,7 +688,7 @@
       ],
       [
         1796515200,
-        84
+        85
       ]
     ]
   },
@@ -714,13 +714,13 @@
         "Vercel"
       ],
       "private": false,
-      "commits": 21,
-      "prs_merged": 11,
+      "commits": 22,
+      "prs_merged": 12,
       "rounded": false,
       "languages": [
         [
           "TypeScript",
-          737884
+          763779
         ],
         [
           "CSS",
@@ -736,7 +736,7 @@
         ]
       ],
       "created": "2026-12-05",
-      "pushed": "2026-12-10T02:15:52Z",
+      "pushed": "2026-12-10T03:26:00Z",
       "candles": [
         [
           1795910400,
@@ -748,12 +748,12 @@
         [
           1796515200,
           158.0,
-          31389.0,
+          31566.0,
           0.0,
-          23643.0
+          20292.0
         ]
       ],
-      "last": 23643.0,
+      "last": 20292.0,
       "pct4": null
     },
     {
@@ -1462,13 +1462,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-10",
-      "contributions": 1143,
+      "contributions": 1144,
       "longest_streak": 7,
       "active_weeks": 31,
       "weeks_elapsed": 50,
-      "lines_added": 588717,
-      "lines_deleted": 130833,
-      "prs_merged": 327,
+      "lines_added": 588894,
+      "lines_deleted": 134361,
+      "prs_merged": 328,
       "prs_rounded": true,
       "segments": [
         {
@@ -1476,14 +1476,14 @@
           "ticker": "JDJ",
           "private": false,
           "listed": "2026-12-05",
-          "lines_added": 31389,
-          "lines_deleted": 7746,
-          "commits": 21,
-          "prs_merged": 11,
+          "lines_added": 31566,
+          "lines_deleted": 11274,
+          "commits": 22,
+          "prs_merged": 12,
           "rounded": false,
           "primary_language": "TypeScript",
-          "total_commits": 21,
-          "total_prs": 11
+          "total_commits": 22,
+          "total_prs": 12
         },
         {
           "key": "hrns",
@@ -1555,7 +1555,7 @@
       "languages": [
         [
           "TypeScript",
-          7518302
+          7544197
         ],
         [
           "Python",
@@ -1793,7 +1793,7 @@
         ],
         [
           1796515200,
-          372093
+          368742
         ]
       ]
     },
