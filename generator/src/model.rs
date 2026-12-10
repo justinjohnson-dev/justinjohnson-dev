@@ -33,7 +33,6 @@ pub struct Profile {
     pub login: String,
     pub name: String,
     pub role: String,
-    pub location: String,
 }
 
 /// One line of the illustrative agent trace typed out in the hero.

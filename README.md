@@ -5,7 +5,7 @@
 -->
 
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="JUSTIN JOHNSON. Software engineer building agentic trading systems, Saint Paul, MN. A terminal types an agent trace: scan, research, thesis and exit plan, nine risk gates, a shadow fill. A ticker tape scrolls live stats from my private repos.">
+  <img src="assets/hero.svg" width="100%" alt="JUSTIN JOHNSON. Software engineer building agentic trading systems. A terminal types an agent trace: scan, research, thesis and exit plan, nine risk gates, a shadow fill. A ticker tape scrolls live stats from my private repos.">
 </p>
 
 <a href="https://jdjbuilds.dev"><img src="assets/board.svg" width="100%" alt="Open positions, four private repos, aggregates only. $JDJ jdjbuilds, live site (featured): my portfolio site, built as a code editor. $HRNS trading-harness, shadow mode: a Rust agent harness where the LLM proposes and a deterministic risk engine decides. $OPTI OptiTrade AI, personal desk: a rules-based options and futures desk. $NEST Project Nest, invite-only: a private family journal, chart withheld. Each public row shows weekly candles of lines, all files. Links to jdjbuilds.dev."></a>

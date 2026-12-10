@@ -260,7 +260,6 @@ mod tests {
             login = "x"
             name = "X"
             role = "r"
-            location = "l"
             [[trace]]
             tag = "$"
             text = "go"

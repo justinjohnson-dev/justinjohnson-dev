@@ -359,7 +359,6 @@ mod tests {
             login = "x"
             name = "X"
             role = "r"
-            location = "l"
             [[positions]]
             key = "pub"
             ticker = "PUB"
