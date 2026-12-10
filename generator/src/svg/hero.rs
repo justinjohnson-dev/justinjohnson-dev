@@ -76,14 +76,7 @@ pub fn render(v: &View) -> String {
         "class=\"b\" letter-spacing=\"4\" filter=\"url(#glow)\"",
         &prof.name,
     );
-    body += &text(
-        TRACE_X,
-        118.0,
-        14.0,
-        TEXT,
-        "",
-        &format!("{} · {}", prof.role, prof.location),
-    );
+    body += &text(TRACE_X, 118.0, 14.0, TEXT, "", &prof.role);
     let _ = write!(
         body,
         "<line x1=\"{TRACE_X}\" y1=\"134\" x2=\"576\" y2=\"134\" stroke=\"{BORDER}\" stroke-dasharray=\"2 4\"/>"

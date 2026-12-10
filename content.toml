@@ -6,7 +6,6 @@
 login = "justinjohnson-dev"
 name = "JUSTIN JOHNSON"
 role = "software engineer · agentic trading systems"
-location = "Saint Paul, MN"
 
 # Typed out in the hero terminal, in order. Illustrative, not a real run.
 [[trace]]
