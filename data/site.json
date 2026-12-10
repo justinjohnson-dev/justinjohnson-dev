@@ -1,11 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T02:16:42.868144496Z",
+  "generated_at": "2026-12-10T03:26:00.572753107Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
-    "role": "software engineer · agentic trading systems",
-    "location": "Saint Paul, MN"
+    "role": "software engineer · agentic trading systems"
   },
   "trace": [
     {
@@ -118,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1140,
+    "contributions": 1143,
     "commits": 770,
-    "prs_merged": 326,
+    "prs_merged": 327,
     "rounded": true
   },
   "composite": {
@@ -689,7 +688,7 @@
       ],
       [
         1796515200,
-        81
+        84
       ]
     ]
   },
@@ -1463,13 +1462,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-10",
-      "contributions": 1140,
+      "contributions": 1143,
       "longest_streak": 7,
       "active_weeks": 31,
       "weeks_elapsed": 50,
       "lines_added": 588717,
       "lines_deleted": 130833,
-      "prs_merged": 326,
+      "prs_merged": 327,
       "prs_rounded": true,
       "segments": [
         {
@@ -1536,11 +1535,11 @@
           "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
-          "prs_merged": 12,
+          "prs_merged": 13,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
-          "total_prs": 12
+          "total_prs": 13
         }
       ],
       "best_week": {
