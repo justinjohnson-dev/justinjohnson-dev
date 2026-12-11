@@ -274,7 +274,7 @@ fn watchlist(v: &View) -> String {
         10.5,
         MUTED,
         "",
-        "price = lines, all files",
+        "price = lines · JJX = lines added",
     );
     s
 }

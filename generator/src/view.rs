@@ -41,8 +41,11 @@ impl PosView<'_> {
 pub struct View<'a> {
     pub content: &'a Content,
     pub positions: Vec<PosView<'a>>,
-    /// Feeds no position claims: in the totals, never on the board.
+    /// Feeds no position claims: in the totals and $JJX, never on the board.
     pub others: Vec<Feed>,
+    /// $JJX: the running total of lines added across every feed, with or
+    /// without a position. A feed that publishes no weekly series counts by
+    /// its yearly totals, as a flat base under the dated weeks.
     pub composite: Vec<Candle>,
     pub composite_pct4: Option<f64>,
     /// (week, ticker) of each public position's first active week.
@@ -63,7 +66,10 @@ impl<'a> View<'a> {
     ) -> Self {
         let until = now.timestamp();
         let mut positions = Vec::new();
-        let mut public_series: Vec<Vec<[i64; 3]>> = Vec::new();
+        // What $JJX adds up: weekly series where a repo publishes one, and
+        // lines with no date from the repos that withhold theirs.
+        let mut dated: Vec<Vec<[i64; 3]>> = Vec::new();
+        let mut undated = 0i64;
         let mut ipos = Vec::new();
         for (p, feed) in content.positions.iter().zip(feeds) {
             let mut langs: Vec<(String, u64)> = feed
@@ -73,12 +79,18 @@ impl<'a> View<'a> {
             langs.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
             let (candles, momentum) = match (&feed, p.private) {
                 (Some(f), false) if !f.weeks.is_empty() => {
-                    public_series.push(f.weeks.clone());
+                    dated.push(f.weeks.clone());
                     if let Some(w) = series::first_active_week(&f.weeks) {
                         ipos.push((w, p.ticker.clone()));
                     }
                     let dense = series::merge_weeks(&[&f.weeks], until);
                     (series::candles(&dense), series::momentum(&dense, 4))
+                }
+                // A private position never lends its weeks, even if its feed
+                // sent some: only the yearly totals count.
+                (Some(f), _) => {
+                    undated += f.undated_added();
+                    (Vec::new(), None)
                 }
                 _ => (Vec::new(), None),
             };
@@ -94,8 +106,15 @@ impl<'a> View<'a> {
                 langs,
             });
         }
-        let refs: Vec<&[[i64; 3]]> = public_series.iter().map(|v| v.as_slice()).collect();
-        let composite = series::candles(&series::merge_weeks(&refs, until));
+        for f in &others {
+            if f.weeks.is_empty() {
+                undated += f.undated_added();
+            } else {
+                dated.push(f.weeks.clone());
+            }
+        }
+        let refs: Vec<&[[i64; 3]]> = dated.iter().map(|v| v.as_slice()).collect();
+        let composite = series::added_candles(&series::merge_weeks(&refs, until), undated as f64);
         let composite_pct4 = series::pct_change(&composite, 4);
         View {
             content,

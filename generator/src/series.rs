@@ -80,6 +80,27 @@ pub fn candles(dense: &[[i64; 3]]) -> Vec<Candle> {
         .collect()
 }
 
+/// Candles for a running total of lines added. Deletions are left out, so no
+/// week closes lower than it opened. `base` is lines that carry no date: they
+/// are in the level from the first week on, and never show as a move.
+pub fn added_candles(dense: &[[i64; 3]], base: f64) -> Vec<Candle> {
+    let mut level = base;
+    dense
+        .iter()
+        .map(|&[week, adds, _]| {
+            let open = level;
+            level += adds.max(0) as f64;
+            Candle {
+                week,
+                open,
+                high: level,
+                low: open,
+                close: level,
+            }
+        })
+        .collect()
+}
+
 /// Activity (lines added + deleted) over the last `n` weeks, as a multiple of
 /// the project's average `n` weeks before that: 1.0 is a normal stretch, 2.0
 /// twice as busy, 0.5 half. `None` without `n` weeks of earlier history or
@@ -178,6 +199,20 @@ mod tests {
         for k in &c {
             assert!(k.low <= k.open.min(k.close) && k.high >= k.open.max(k.close));
         }
+    }
+
+    #[test]
+    fn added_candles_never_fall_and_start_at_the_base() {
+        let dense = [[0, 100, 0], [WEEK, 50, 30], [2 * WEEK, 0, 40]];
+        let c = added_candles(&dense, 1000.0);
+        assert_eq!(
+            (c[0].open, c[0].high, c[0].low, c[0].close),
+            (1000.0, 1100.0, 1000.0, 1100.0)
+        );
+        assert_eq!((c[1].open, c[1].close), (1100.0, 1150.0));
+        // A week of deletions alone is flat, not down.
+        assert_eq!((c[2].open, c[2].low, c[2].close), (1150.0, 1150.0, 1150.0));
+        assert!(c.iter().all(Candle::up));
     }
 
     #[test]

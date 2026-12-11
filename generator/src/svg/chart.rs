@@ -1,5 +1,5 @@
-//! $JJX: composite "price" (total lines, all files, across the public positions) as
-//! weekly candles, MA(4), contribution volume and IPO flags.
+//! $JJX: composite "price" (running total of lines added, all files, across
+//! every repo) as weekly candles, MA(4), contribution volume and IPO flags.
 
 use std::fmt::Write as _;
 
@@ -19,12 +19,6 @@ const V1: f64 = 352.0;
 const WEEKS: usize = 52;
 
 pub fn render(v: &View) -> String {
-    let public: Vec<String> = v
-        .positions
-        .iter()
-        .filter(|p| !p.p.private)
-        .map(|p| format!("${}", p.p.ticker))
-        .collect();
     // Resting state is fully drawn; only the animation starts it hidden.
     let css = "@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.ma{stroke-dasharray:1;animation:draw 2.4s ease-out .4s both}\
                @media (prefers-reduced-motion:reduce){.ma{animation:none}}";
@@ -42,7 +36,7 @@ pub fn render(v: &View) -> String {
         12.0,
         MUTED,
         "",
-        &format!("COMPOSITE · {} · 1W candles", public.join(" + ")),
+        "COMPOSITE · lines added, all repos · 1W candles",
     );
 
     let c = series::tail(&v.composite, WEEKS);
@@ -55,7 +49,7 @@ pub fn render(v: &View) -> String {
             "text-anchor=\"middle\"",
             "awaiting first feed",
         );
-        return finish(b, css, &public);
+        return finish(b, css);
     }
     let last = *c.last().unwrap();
     let mut ohlc = String::new();
@@ -228,19 +222,16 @@ pub fn render(v: &View) -> String {
         10.5,
         MUTED,
         "",
-        "price = running count of lines added − deleted (lockfiles excluded) · a red candle is a week that deleted more than it added",
+        "price = running total of lines added across every repo (lockfiles excluded) · repos that withhold dates sit in the base",
     );
-    finish(b, css, &public)
+    finish(b, css)
 }
 
-fn finish(body: String, css: &str, public: &[String]) -> String {
+fn finish(body: String, css: &str) -> String {
     let mut svg = open(
         W,
         H,
-        &format!(
-            "$JJX composite chart: weekly candles of total lines (all files) across {}, with weekly contributions as volume",
-            public.join(" and ")
-        ),
+        "$JJX composite chart: weekly candles of total lines added (all files) across all my repos, with weekly contributions as volume",
         css,
     );
     svg += &body;

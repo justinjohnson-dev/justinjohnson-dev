@@ -89,6 +89,13 @@ pub struct Feed {
     pub lines_by_year: BTreeMap<i32, [i64; 2]>,
 }
 
+impl Feed {
+    /// Lines added that the feed gives no week for: its yearly totals, all years.
+    pub fn undated_added(&self) -> i64 {
+        self.lines_by_year.values().map(|v| v[0].max(0)).sum()
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Calendar {
     pub fetched_at: DateTime<Utc>,
