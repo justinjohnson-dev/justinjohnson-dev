@@ -71,7 +71,6 @@ tone = "cyan"
 tagline = "A private, invite-only family journal: phone-first posts, a shared photo album and an interactive 3D scene that grows a little every day."
 stats = ["metadata stripped in the browser", "signed, short-lived media links", "OWASP ASVS L2 self-check"]
 stack = ["Next.js 16", "React 19", "Three.js", "Neon Postgres", "Vercel"]
-private = true
 
 # Annual report ("FORM 10-LOC"). Pinned as a preliminary in December, frozen
 # and pinned as final in January, archived after that. Rewrite the letter in
