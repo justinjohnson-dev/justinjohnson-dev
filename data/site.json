@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T16:34:38.675421627Z",
+  "generated_at": "2026-12-11T23:10:41.236124194Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -29,13 +29,9 @@
     }
   ],
   "market": {
-    "open": true,
-    "label": "MARKET OPEN",
+    "open": false,
+    "label": "MARKET CLOSED · opens Mon 09:30 ET",
     "sessions": [
-      {
-        "open": "2026-12-11T14:30:00Z",
-        "close": "2026-12-11T21:00:00Z"
-      },
       {
         "open": "2026-12-14T14:30:00Z",
         "close": "2026-12-14T21:00:00Z"
@@ -91,6 +87,10 @@
       {
         "open": "2027-01-04T14:30:00Z",
         "close": "2027-01-04T21:00:00Z"
+      },
+      {
+        "open": "2027-01-05T14:30:00Z",
+        "close": "2027-01-05T21:00:00Z"
       }
     ],
     "holidays": [
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1168,
-    "commits": 784,
-    "prs_merged": 343,
+    "contributions": 1170,
+    "commits": 785,
+    "prs_merged": 344,
     "rounded": true
   },
   "composite": {
@@ -456,13 +456,13 @@
       [
         1796515200,
         557797.0,
-        594039.0,
+        598395.0,
         557797.0,
-        594039.0
+        598395.0
       ]
     ],
-    "last": 594039.0,
-    "pct4": 8.834031669723224,
+    "last": 598395.0,
+    "pct4": 9.63209550383734,
     "ipos": [
       [
         1795910400,
@@ -692,7 +692,7 @@
       ],
       [
         1796515200,
-        109
+        111
       ]
     ],
     "bands": [
@@ -1011,7 +1011,7 @@
           0.0,
           0.0,
           158.0,
-          34218.0
+          38574.0
         ]
       }
     ],
@@ -1122,7 +1122,7 @@
       ],
       [
         1796515200,
-        11965
+        11966
       ]
     ]
   },
@@ -1148,21 +1148,21 @@
         "Vercel"
       ],
       "private": false,
-      "commits": 30,
-      "prs_merged": 20,
+      "commits": 31,
+      "prs_merged": 21,
       "rounded": false,
       "languages": [
         [
           "TypeScript",
-          642179
+          665525
         ],
         [
           "CSS",
-          29529
+          30241
         ],
         [
           "JavaScript",
-          3813
+          3930
         ],
         [
           "Shell",
@@ -1170,7 +1170,7 @@
         ]
       ],
       "created": "2026-12-05",
-      "pushed": "2026-12-11T14:41:54Z",
+      "pushed": "2026-12-11T23:10:10Z",
       "candles": [
         [
           1795910400,
@@ -1182,12 +1182,12 @@
         [
           1796515200,
           158.0,
-          34218.0,
+          38574.0,
           0.0,
-          22497.0
+          26852.0
         ]
       ],
-      "last": 22497.0,
+      "last": 26852.0,
       "pct4": null
     },
     {
@@ -2058,13 +2058,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-11",
-      "contributions": 1168,
+      "contributions": 1170,
       "longest_streak": 9,
       "active_weeks": 31,
       "weeks_elapsed": 50,
-      "lines_added": 594039,
-      "lines_deleted": 135429,
-      "prs_merged": 343,
+      "lines_added": 598395,
+      "lines_deleted": 135430,
+      "prs_merged": 344,
       "prs_rounded": true,
       "segments": [
         {
@@ -2072,14 +2072,14 @@
           "ticker": "JDJ",
           "private": false,
           "listed": "2026-12-05",
-          "lines_added": 34218,
-          "lines_deleted": 11721,
-          "commits": 30,
-          "prs_merged": 20,
+          "lines_added": 38574,
+          "lines_deleted": 11722,
+          "commits": 31,
+          "prs_merged": 21,
           "rounded": false,
           "primary_language": "TypeScript",
-          "total_commits": 30,
-          "total_prs": 20
+          "total_commits": 31,
+          "total_prs": 21
         },
         {
           "key": "hrns",
@@ -2151,7 +2151,7 @@
       "languages": [
         [
           "TypeScript",
-          7451299
+          7474645
         ],
         [
           "Python",
@@ -2163,7 +2163,7 @@
         ],
         [
           "JavaScript",
-          558675
+          558792
         ],
         [
           "HTML",
@@ -2171,7 +2171,7 @@
         ],
         [
           "CSS",
-          61482
+          62194
         ],
         [
           "PowerShell",
@@ -2389,7 +2389,7 @@
         ],
         [
           1796515200,
-          419819
+          424174
         ]
       ]
     },
