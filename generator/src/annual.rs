@@ -188,7 +188,9 @@ pub fn compute(inp: &Inputs, year: i32, through: NaiveDate, is_final: bool) -> R
             total_commits: f.commits,
             total_prs: f.prs_merged,
         };
-        if !p.private {
+        // A public position whose feed has not sent its weeks yet counts by
+        // its yearly totals, like a private one, so no lines go missing.
+        if !p.private && !f.weeks.is_empty() {
             seg.listed = f.created;
             let mut by_week: BTreeMap<i64, (i64, i64)> = BTreeMap::new();
             for &[w, a, d] in &f.weeks {
