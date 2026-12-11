@@ -101,6 +101,22 @@ pub fn added_candles(dense: &[[i64; 3]], base: f64) -> Vec<Candle> {
         .collect()
 }
 
+/// One series' running total of lines added, on the weeks of a dense grid
+/// (`merge_weeks` output that includes the series).
+pub fn running_added(weeks: &[[i64; 3]], grid: &[[i64; 3]]) -> Vec<f64> {
+    let mut by_week: BTreeMap<i64, i64> = BTreeMap::new();
+    for &[w, a, _] in weeks {
+        *by_week.entry(week_start(w)).or_default() += a.max(0);
+    }
+    let mut level = 0i64;
+    grid.iter()
+        .map(|g| {
+            level += by_week.get(&g[0]).copied().unwrap_or(0);
+            level as f64
+        })
+        .collect()
+}
+
 /// Activity (lines added + deleted) over the last `n` weeks, as a multiple of
 /// the project's average `n` weeks before that: 1.0 is a normal stretch, 2.0
 /// twice as busy, 0.5 half. `None` without `n` weeks of earlier history or
@@ -213,6 +229,15 @@ mod tests {
         // A week of deletions alone is flat, not down.
         assert_eq!((c[2].open, c[2].low, c[2].close), (1150.0, 1150.0, 1150.0));
         assert!(c.iter().all(Candle::up));
+    }
+
+    #[test]
+    fn running_added_follows_the_grid() {
+        let a: &[[i64; 3]] = &[[2 * WEEK + SUNDAY_OFFSET, 5, -9], [SUNDAY_OFFSET, 10, 0]];
+        let b: &[[i64; 3]] = &[[WEEK + SUNDAY_OFFSET, 7, 0]];
+        let grid = merge_weeks(&[a, b], 3 * WEEK + SUNDAY_OFFSET);
+        assert_eq!(running_added(a, &grid), vec![10.0, 10.0, 15.0, 15.0]);
+        assert_eq!(running_added(b, &grid), vec![0.0, 7.0, 7.0, 7.0]);
     }
 
     #[test]

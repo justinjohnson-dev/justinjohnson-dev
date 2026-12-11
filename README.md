@@ -48,7 +48,7 @@
 
 </details>
 
-<img src="assets/chart.svg" width="100%" alt="$JJX composite chart: weekly candles of total lines added (all files) across all my repos, with weekly GitHub contributions as volume and IPO flags where each project started.">
+<img src="assets/chart.svg" width="100%" alt="$JJX composite chart: weekly candles of total lines added (all files) across all my repos, stacked by repo, with IPO flags where each project started, weekly GitHub contributions as volume and weekly lines deleted below.">
 
 <details>
 <summary><samp>how this README works</samp></summary>

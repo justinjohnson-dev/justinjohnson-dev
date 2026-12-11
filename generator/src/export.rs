@@ -78,6 +78,21 @@ pub struct Composite {
     pub ipos: Vec<(i64, String)>,
     /// `[week_start, contributions]` from the public calendar.
     pub volume: Vec<(i64, u64)>,
+    /// The candles split by repo, bottom to top. A band's levels add up, with
+    /// the others', to each candle's close.
+    pub bands: Vec<BandOut>,
+    /// `[week_start, lines_deleted]` across the feeds with a weekly series;
+    /// quiet weeks are left out.
+    pub retired: Vec<(i64, u64)>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct BandOut {
+    /// "$TICKER", "OTHER" (feeds with no position) or "DATES WITHHELD" (lines
+    /// with no date: a flat base).
+    pub label: String,
+    /// Running lines added, one per candle.
+    pub levels: Vec<f64>,
 }
 
 #[derive(Debug, Serialize)]
@@ -198,6 +213,15 @@ pub fn build<'a>(
             pct4: v.composite_pct4,
             ipos: v.ipos.clone(),
             volume: v.volume.iter().map(|(w, n)| (*w, *n)).collect(),
+            bands: v
+                .bands
+                .iter()
+                .map(|b| BandOut {
+                    label: b.label.clone(),
+                    levels: b.levels.clone(),
+                })
+                .collect(),
+            retired: v.retired.iter().map(|(w, n)| (*w, *n)).collect(),
         },
         positions,
         annual,
@@ -341,6 +365,14 @@ mod tests {
         assert_eq!(site.composite.last, Some(1000.0 + 5000.0));
         assert_eq!(site.composite.candles[0].1, 5000.0, "opens at the base");
         assert_eq!(site.composite.candles.len(), p.candles.len());
+        // The private position is a flat band and nothing else: its weekly
+        // deletions, which this feed did send, stay out of the retired pane.
+        let bands = &site.composite.bands;
+        let labels: Vec<&str> = bands.iter().map(|b| b.label.as_str()).collect();
+        assert_eq!(labels, ["DATES WITHHELD", "$PUB"]);
+        assert!(bands[0].levels.iter().all(|l| *l == 5000.0));
+        assert_eq!(site.composite.retired.len(), 10);
+        assert!(site.composite.retired.iter().all(|r| r.1 == 10));
 
         let json = serde_json::to_value(&site).unwrap();
         let prv = &json["positions"][1];
@@ -390,6 +422,16 @@ mod tests {
         assert_eq!(report.lines_added, 1000 + 5000 + 1000);
         // The composite adds up the same lines.
         assert_eq!(site.composite.last, Some(report.lines_added as f64));
+        // It has a band of its own kind, and the bands add up to every close.
+        let bands = &site.composite.bands;
+        let labels: Vec<&str> = bands.iter().map(|b| b.label.as_str()).collect();
+        assert_eq!(labels, ["DATES WITHHELD", "$PUB", "OTHER"]);
+        for (i, candle) in site.composite.candles.iter().enumerate() {
+            let sum: f64 = bands.iter().map(|b| b.levels[i]).sum();
+            assert_eq!(sum, candle.4);
+        }
+        // Both dated feeds retire 10 lines a week.
+        assert!(site.composite.retired.iter().all(|r| r.1 == 20));
         assert_eq!(report.segments.last().unwrap().key, annual::OTHER_KEY);
     }
 
