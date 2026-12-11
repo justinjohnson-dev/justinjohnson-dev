@@ -69,7 +69,8 @@ pub struct Totals {
 
 #[derive(Debug, Serialize)]
 pub struct Composite {
-    /// Running net lines across public positions, weekly.
+    /// Running total of lines added across every feed, weekly. Feeds without
+    /// a weekly series count by their yearly totals, as a flat base.
     pub candles: Vec<CandleOut>,
     pub last: Option<f64>,
     pub pct4: Option<f64>,
@@ -333,9 +334,13 @@ mod tests {
         // Counts and languages are disclosed, as on the README card.
         assert_eq!((q.commits, q.rounded), (Some(120), true));
         assert_eq!(q.languages, vec![("Rust".to_string(), 1000)]);
-        // Only the public position feeds the composite and gets an IPO flag.
+        // Only the public position gets an IPO flag. The composite counts
+        // both: PUB by its 10 weeks of 100 added, PRV by its yearly total
+        // alone, which sits under every candle and dates nothing.
         assert_eq!(site.composite.ipos, vec![(JAN4, "PUB".to_string())]);
-        assert_eq!(site.composite.last, p.last);
+        assert_eq!(site.composite.last, Some(1000.0 + 5000.0));
+        assert_eq!(site.composite.candles[0].1, 5000.0, "opens at the base");
+        assert_eq!(site.composite.candles.len(), p.candles.len());
 
         let json = serde_json::to_value(&site).unwrap();
         let prv = &json["positions"][1];
@@ -383,6 +388,8 @@ mod tests {
         // of 100; private PRV counts by its yearly total alone, 5,000.
         let report = site.annual.as_ref().unwrap().preliminary.as_ref().unwrap();
         assert_eq!(report.lines_added, 1000 + 5000 + 1000);
+        // The composite adds up the same lines.
+        assert_eq!(site.composite.last, Some(report.lines_added as f64));
         assert_eq!(report.segments.last().unwrap().key, annual::OTHER_KEY);
     }
 
