@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T03:14:42.468394600Z",
+  "generated_at": "2026-12-11T03:15:07.763075327Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1156,
+    "contributions": 1157,
     "commits": 775,
-    "prs_merged": 334,
+    "prs_merged": 335,
     "rounded": true
   },
   "composite": {
@@ -688,7 +688,7 @@
       ],
       [
         1796515200,
-        97
+        98
       ]
     ],
     "bands": [
@@ -1790,7 +1790,7 @@
         "Neon Postgres",
         "Vercel"
       ],
-      "private": true,
+      "private": false,
       "commits": 450,
       "prs_merged": 30,
       "rounded": true,
@@ -1823,13 +1823,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-11",
-      "contributions": 1156,
+      "contributions": 1157,
       "longest_streak": 8,
       "active_weeks": 31,
       "weeks_elapsed": 50,
       "lines_added": 589041,
       "lines_deleted": 134387,
-      "prs_merged": 334,
+      "prs_merged": 335,
       "prs_rounded": true,
       "segments": [
         {
@@ -1877,7 +1877,7 @@
         {
           "key": "nest",
           "ticker": "NEST",
-          "private": true,
+          "private": false,
           "listed": null,
           "lines_added": 60000,
           "lines_deleted": 13000,
@@ -1896,11 +1896,11 @@
           "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
-          "prs_merged": 15,
+          "prs_merged": 16,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
-          "total_prs": 15
+          "total_prs": 16
         }
       ],
       "best_week": {
