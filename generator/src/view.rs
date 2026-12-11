@@ -43,6 +43,9 @@ impl PosView<'_> {
 pub enum BandKind {
     /// A public position, in its board tone.
     Position(Tone),
+    /// A public position whose tone an earlier position already wears in
+    /// the stack: it takes a spare color, so no two bands look alike.
+    Repeat,
     /// Every feed with a weekly series and no position, together.
     Other,
     /// Lines with no date, from the repos that withhold their series.
@@ -95,6 +98,7 @@ impl<'a> View<'a> {
         // lines with no date from the repos that withhold theirs.
         let mut dated: Vec<(String, BandKind, Vec<[i64; 3]>)> = Vec::new();
         let mut undated = 0i64;
+        let mut tones: Vec<Tone> = Vec::new();
         let mut ipos = Vec::new();
         for (p, feed) in content.positions.iter().zip(feeds) {
             let mut langs: Vec<(String, u64)> = feed
@@ -104,11 +108,13 @@ impl<'a> View<'a> {
             langs.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
             let (candles, momentum) = match (&feed, p.private) {
                 (Some(f), false) if !f.weeks.is_empty() => {
-                    dated.push((
-                        format!("${}", p.ticker),
-                        BandKind::Position(p.tone),
-                        f.weeks.clone(),
-                    ));
+                    let kind = if tones.contains(&p.tone) {
+                        BandKind::Repeat
+                    } else {
+                        tones.push(p.tone);
+                        BandKind::Position(p.tone)
+                    };
+                    dated.push((format!("${}", p.ticker), kind, f.weeks.clone()));
                     if let Some(w) = series::first_active_week(&f.weeks) {
                         ipos.push((w, p.ticker.clone()));
                     }

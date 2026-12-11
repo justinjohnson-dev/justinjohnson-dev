@@ -26,10 +26,15 @@ const WEEKS: usize = 52;
 /// A band gets its name written inside it when it is at least this tall.
 const LABEL_MIN_H: f64 = 18.0;
 
+/// For a band whose position shares its tone with an earlier one. Checked
+/// against the three tones and the gray of OTHER for color-blind readers.
+const SPARE: &str = "#a371f7";
+
 /// (fill, fill opacity, edge) of a band. The undated base is hatched on top.
 fn band_paint(kind: BandKind) -> (&'static str, f64, &'static str) {
     match kind {
         BandKind::Position(t) => (tone_color(t), 0.14, tone_color(t)),
+        BandKind::Repeat => (SPARE, 0.16, SPARE),
         BandKind::Other => (MUTED, 0.16, MUTED),
         BandKind::Undated => (PANEL2, 1.0, BORDER),
     }
@@ -305,17 +310,27 @@ pub fn render(v: &View) -> String {
         );
     }
 
-    // IPO flags.
+    // IPO flags. One that would land on another is raised clear of it.
+    let mut flags: Vec<(f64, f64, f64)> = Vec::new();
     for (week, ticker) in &v.ipos {
         let Some(i) = c.iter().position(|k| k.week == *week) else {
             continue;
         };
         let x = cx(i);
         let top = y(c[i].high) - 6.0;
-        let fy = (top - 30.0).max(Y0 + 4.0);
         let label = format!("IPO ${ticker}");
         let lw = text_w(&label, 10.0) + 12.0;
         let lx = if x + lw > X1 { x - lw } else { x };
+        let mut fy = (top - 30.0).max(Y0 + 4.0);
+        let hits = |fy: f64| {
+            flags.iter().any(|&(ox, oy, ow)| {
+                lx < ox + ow + 4.0 && ox < lx + lw + 4.0 && (fy - oy).abs() < 20.0
+            })
+        };
+        while hits(fy) && fy - 20.0 >= Y0 + 4.0 {
+            fy -= 20.0;
+        }
+        flags.push((lx, fy, lw));
         let _ = write!(
             b,
             "<line x1=\"{x:.1}\" y1=\"{fy:.1}\" x2=\"{x:.1}\" y2=\"{top:.1}\" stroke=\"{AMBER}\" stroke-dasharray=\"2 2\"/>\
