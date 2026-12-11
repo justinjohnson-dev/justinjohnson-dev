@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T14:00:32.296273131Z",
+  "generated_at": "2026-12-11T14:41:37.030509864Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -29,8 +29,8 @@
     }
   ],
   "market": {
-    "open": false,
-    "label": "MARKET CLOSED · opens Fri 09:30 ET",
+    "open": true,
+    "label": "MARKET OPEN",
     "sessions": [
       {
         "open": "2026-12-11T14:30:00Z",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1162,
-    "commits": 782,
-    "prs_merged": 341,
+    "contributions": 1166,
+    "commits": 783,
+    "prs_merged": 342,
     "rounded": true
   },
   "composite": {
@@ -456,13 +456,13 @@
       [
         1796515200,
         557797.0,
-        592570.0,
+        593536.0,
         557797.0,
-        592570.0
+        593536.0
       ]
     ],
-    "last": 592570.0,
-    "pct4": 8.56489581749328,
+    "last": 593536.0,
+    "pct4": 8.741876915692142,
     "ipos": [
       [
         1795910400,
@@ -692,7 +692,7 @@
       ],
       [
         1796515200,
-        103
+        107
       ]
     ],
     "bands": [
@@ -1011,7 +1011,7 @@
           0.0,
           0.0,
           158.0,
-          32749.0
+          33715.0
         ]
       }
     ],
@@ -1122,7 +1122,7 @@
       ],
       [
         1796515200,
-        11592
+        11922
       ]
     ]
   },
@@ -1148,8 +1148,8 @@
         "Vercel"
       ],
       "private": false,
-      "commits": 28,
-      "prs_merged": 18,
+      "commits": 29,
+      "prs_merged": 19,
       "rounded": false,
       "languages": [
         [
@@ -1170,7 +1170,7 @@
         ]
       ],
       "created": "2026-12-05",
-      "pushed": "2026-12-11T13:59:56Z",
+      "pushed": "2026-12-11T14:40:57Z",
       "candles": [
         [
           1795910400,
@@ -1182,12 +1182,12 @@
         [
           1796515200,
           158.0,
-          32749.0,
+          33715.0,
           0.0,
-          21401.0
+          22037.0
         ]
       ],
-      "last": 21401.0,
+      "last": 22037.0,
       "pct4": null
     },
     {
@@ -2058,13 +2058,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-11",
-      "contributions": 1162,
+      "contributions": 1166,
       "longest_streak": 9,
       "active_weeks": 31,
       "weeks_elapsed": 50,
-      "lines_added": 592570,
-      "lines_deleted": 135056,
-      "prs_merged": 341,
+      "lines_added": 593536,
+      "lines_deleted": 135386,
+      "prs_merged": 342,
       "prs_rounded": true,
       "segments": [
         {
@@ -2072,14 +2072,14 @@
           "ticker": "JDJ",
           "private": false,
           "listed": "2026-12-05",
-          "lines_added": 32749,
-          "lines_deleted": 11348,
-          "commits": 28,
-          "prs_merged": 18,
+          "lines_added": 33715,
+          "lines_deleted": 11678,
+          "commits": 29,
+          "prs_merged": 19,
           "rounded": false,
           "primary_language": "TypeScript",
-          "total_commits": 28,
-          "total_prs": 18
+          "total_commits": 29,
+          "total_prs": 19
         },
         {
           "key": "hrns",
@@ -2389,7 +2389,7 @@
         ],
         [
           1796515200,
-          418723
+          419359
         ]
       ]
     },
