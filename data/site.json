@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T10:22:45.365876396Z",
+  "generated_at": "2026-12-12T10:45:44.260853241Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -1154,11 +1154,11 @@
       "languages": [
         [
           "TypeScript",
-          925744
+          852804
         ],
         [
           "CSS",
-          45893
+          49081
         ],
         [
           "JavaScript",
@@ -2151,7 +2151,7 @@
       "languages": [
         [
           "TypeScript",
-          7734864
+          7661924
         ],
         [
           "Python",
@@ -2171,7 +2171,7 @@
         ],
         [
           "CSS",
-          77846
+          81034
         ],
         [
           "PowerShell",
