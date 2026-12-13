@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T01:20:45.419098273Z",
+  "generated_at": "2026-12-13T03:02:59.023435469Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1181,
-    "commits": 791,
-    "prs_merged": 350,
+    "contributions": 1182,
+    "commits": 792,
+    "prs_merged": 351,
     "rounded": true
   },
   "composite": {
@@ -463,13 +463,13 @@
       [
         1797120000,
         602721.0,
+        612357.0,
         602721.0,
-        602721.0,
-        602721.0
+        612357.0
       ]
     ],
-    "last": 602721.0,
-    "pct4": 10.002244865554456,
+    "last": 612357.0,
+    "pct4": 11.760905392605084,
     "ipos": [
       [
         1795910400,
@@ -695,7 +695,7 @@
       ],
       [
         1796515200,
-        122
+        123
       ],
       [
         1797120000,
@@ -862,7 +862,7 @@
           47609.0,
           56085.0,
           56149.0,
-          56149.0
+          65785.0
         ]
       },
       {
@@ -1136,6 +1136,10 @@
       [
         1796515200,
         15285
+      ],
+      [
+        1797120000,
+        1761
       ]
     ]
   },
@@ -1234,8 +1238,8 @@
         "Grafana"
       ],
       "private": false,
-      "commits": 46,
-      "prs_merged": 44,
+      "commits": 47,
+      "prs_merged": 45,
       "rounded": false,
       "languages": [
         [
@@ -1272,7 +1276,7 @@
         ]
       ],
       "created": "2026-06-09",
-      "pushed": "2026-12-09T03:40:52Z",
+      "pushed": "2026-12-13T03:02:13Z",
       "candles": [
         [
           1780790400,
@@ -1466,13 +1470,13 @@
         [
           1797120000,
           47385.0,
-          47385.0,
-          47385.0,
-          47385.0
+          57021.0,
+          45624.0,
+          55260.0
         ]
       ],
-      "last": 47385.0,
-      "pct4": 9.257551302743833
+      "last": 55260.0,
+      "pct4": 27.41526400737837
     },
     {
       "key": "opti",
@@ -2099,13 +2103,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-13",
-      "contributions": 1181,
+      "contributions": 1182,
       "longest_streak": 10,
       "active_weeks": 31,
       "weeks_elapsed": 51,
-      "lines_added": 602721,
-      "lines_deleted": 138749,
-      "prs_merged": 350,
+      "lines_added": 612357,
+      "lines_deleted": 140510,
+      "prs_merged": 351,
       "prs_rounded": true,
       "segments": [
         {
@@ -2127,14 +2131,14 @@
           "ticker": "HRNS",
           "private": false,
           "listed": "2026-06-09",
-          "lines_added": 56149,
-          "lines_deleted": 8764,
-          "commits": 46,
-          "prs_merged": 44,
+          "lines_added": 65785,
+          "lines_deleted": 10525,
+          "commits": 47,
+          "prs_merged": 45,
           "rounded": false,
           "primary_language": "Rust",
-          "total_commits": 46,
-          "total_prs": 44
+          "total_commits": 47,
+          "total_prs": 45
         },
         {
           "key": "opti",
@@ -2434,7 +2438,7 @@
         ],
         [
           1797120000,
-          425181
+          433056
         ]
       ]
     },
