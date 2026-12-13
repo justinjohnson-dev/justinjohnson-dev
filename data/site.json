@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T03:02:59.023435469Z",
+  "generated_at": "2026-12-13T08:55:02.005938883Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,7 +117,7 @@
     ]
   },
   "totals": {
-    "contributions": 1182,
+    "contributions": 1192,
     "commits": 792,
     "prs_merged": 351,
     "rounded": true
@@ -695,11 +695,11 @@
       ],
       [
         1796515200,
-        123
+        132
       ],
       [
         1797120000,
-        0
+        1
       ]
     ],
     "bands": [
@@ -1244,11 +1244,11 @@
       "languages": [
         [
           "Rust",
-          1179452
+          1442849
         ],
         [
           "PowerShell",
-          26661
+          27615
         ],
         [
           "JavaScript",
@@ -1264,15 +1264,19 @@
         ],
         [
           "Just",
-          5460
+          7948
         ],
         [
           "Makefile",
-          2655
+          3795
+        ],
+        [
+          "Shell",
+          3319
         ],
         [
           "Dockerfile",
-          575
+          1771
         ]
       ],
       "created": "2026-06-09",
@@ -2103,9 +2107,9 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-13",
-      "contributions": 1182,
-      "longest_streak": 10,
-      "active_weeks": 31,
+      "contributions": 1192,
+      "longest_streak": 11,
+      "active_weeks": 32,
       "weeks_elapsed": 51,
       "lines_added": 612357,
       "lines_deleted": 140510,
@@ -2204,7 +2208,7 @@
         ],
         [
           "Rust",
-          1179452
+          1442849
         ],
         [
           "JavaScript",
@@ -2220,23 +2224,23 @@
         ],
         [
           "PowerShell",
-          26661
+          27615
         ],
         [
           "Just",
-          5460
-        ],
-        [
-          "Dockerfile",
-          3180
-        ],
-        [
-          "Makefile",
-          2655
+          7948
         ],
         [
           "Shell",
-          1735
+          5054
+        ],
+        [
+          "Dockerfile",
+          4376
+        ],
+        [
+          "Makefile",
+          3795
         ]
       ],
       "cumulative": [
