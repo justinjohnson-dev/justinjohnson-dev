@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T21:55:06.904119257Z",
+  "generated_at": "2026-12-14T02:33:02.372596105Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1217,
+    "contributions": 1234,
     "commits": 792,
-    "prs_merged": 351,
+    "prs_merged": 352,
     "rounded": true
   },
   "composite": {
@@ -699,7 +699,7 @@
       ],
       [
         1797120000,
-        26
+        43
       ]
     ],
     "bands": [
@@ -1483,6 +1483,38 @@
       "pct4": 27.41526400737837
     },
     {
+      "key": "fwd",
+      "ticker": "FWD",
+      "name": "Forward Pass",
+      "status": "PRE-LAUNCH",
+      "tone": "cyan",
+      "tagline": "A 3D walk through the inside of a transformer: follow one sentence through a small model and operate each part as you reach it.",
+      "stats": [
+        "15 steps, one sentence",
+        "a real forward pass, run in the browser",
+        "every number labelled: illustrative, computed or cited",
+        "works by keyboard, and without WebGL"
+      ],
+      "stack": [
+        "React 19",
+        "three.js",
+        "TypeScript",
+        "Vite",
+        "Vitest",
+        "Playwright + axe"
+      ],
+      "private": false,
+      "commits": null,
+      "prs_merged": null,
+      "rounded": false,
+      "languages": [],
+      "created": null,
+      "pushed": null,
+      "candles": [],
+      "last": null,
+      "pct4": null
+    },
+    {
       "key": "opti",
       "ticker": "OPTI",
       "name": "OptiTrade AI",
@@ -2106,14 +2138,14 @@
     "preliminary": {
       "year": 2026,
       "final": false,
-      "through": "2026-12-13",
-      "contributions": 1217,
+      "through": "2026-12-14",
+      "contributions": 1234,
       "longest_streak": 11,
       "active_weeks": 32,
       "weeks_elapsed": 51,
       "lines_added": 612357,
       "lines_deleted": 140510,
-      "prs_merged": 351,
+      "prs_merged": 352,
       "prs_rounded": true,
       "segments": [
         {
@@ -2180,11 +2212,11 @@
           "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
-          "prs_merged": 16,
+          "prs_merged": 17,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
-          "total_prs": 16
+          "total_prs": 17
         }
       ],
       "best_week": {
