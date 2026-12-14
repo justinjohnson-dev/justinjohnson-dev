@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T05:03:45.663165167Z",
+  "generated_at": "2026-12-14T09:12:16.061875315Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -1244,7 +1244,7 @@
       "languages": [
         [
           "Rust",
-          1442849
+          1442840
         ],
         [
           "PowerShell",
@@ -2240,7 +2240,7 @@
         ],
         [
           "Rust",
-          1442849
+          1442840
         ],
         [
           "JavaScript",
