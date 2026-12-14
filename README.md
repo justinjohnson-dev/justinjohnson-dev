@@ -32,7 +32,7 @@
 
 **$FWD · Forward Pass**
 
-- **One sentence, fifteen steps.** You follow "The capital of France is" through a small transformer and operate each part as you reach it: attention, the MLP, sampling, ablation, training.
+- **One sentence, fifteen steps.** You follow "The protocol for tools is" through a small transformer and operate each part as you reach it: attention, the MLP, sampling, ablation, training.
 - **A model that really computes.** Its weights are written by hand so they can be read; the forward pass through them runs in the browser, so switching a part off runs it again without that part.
 - **Every number says where it came from.** Each figure is labelled illustrative, computed or cited.
 - **Nothing depends on seeing the 3D.** The whole walk works by keyboard, and carries on as text where WebGL is missing.
