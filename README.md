@@ -8,7 +8,7 @@
   <img src="assets/hero.svg" width="100%" alt="JUSTIN JOHNSON. Software engineer building agentic trading systems. A terminal types an agent trace: scan, research, thesis and exit plan, nine risk gates, a shadow fill. A ticker tape scrolls live stats from my private repos.">
 </p>
 
-<a href="https://jdjbuilds.dev"><img src="assets/board.svg" width="100%" alt="Open positions, four private repos, aggregates only. $JDJ jdjbuilds, live site (featured): my portfolio site, built as a code editor. $HRNS trading-harness, shadow mode: a Rust agent harness where the LLM proposes and a deterministic risk engine decides. $OPTI OptiTrade AI, personal desk: a rules-based options and futures desk. $NEST Project Nest, invite-only: a private family journal. Each row shows weekly candles of lines, all files. Links to jdjbuilds.dev."></a>
+<a href="https://jdjbuilds.dev"><img src="assets/board.svg" width="100%" alt="Open positions, five private repos, aggregates only. $JDJ jdjbuilds, live site (featured): my portfolio site, built as a code editor. $HRNS trading-harness, shadow mode: a Rust agent harness where the LLM proposes and a deterministic risk engine decides. $FWD Forward Pass, pre-launch: a 3D walk through the inside of a transformer. $OPTI OptiTrade AI, personal desk: a rules-based options and futures desk. $NEST Project Nest, invite-only: a private family journal. Each row shows weekly candles of lines, all files. Links to jdjbuilds.dev."></a>
 
 <details>
 <summary><samp>how each position works</samp></summary>
@@ -29,6 +29,13 @@
 - **A cheap funnel in front of expensive attention.** Numeric scans of the whole US market find *where* the action is; the model only decides *whether* it's a trade.
 - **It learns, with a human in the loop.** Outcomes score memories, recurring patterns become lessons, and a nightly "dreaming" pass drafts new skills that go live only after I approve them.
 - **Shadow mode by default.** Every decision is scored against baselines before any of it touches real money.
+
+**$FWD · Forward Pass**
+
+- **One sentence, fifteen steps.** You follow "The capital of France is" through a small transformer and operate each part as you reach it: attention, the MLP, sampling, ablation, training.
+- **A model that really computes.** Its weights are written by hand so they can be read; the forward pass through them runs in the browser, so switching a part off runs it again without that part.
+- **Every number says where it came from.** Each figure is labelled illustrative, computed or cited.
+- **Nothing depends on seeing the 3D.** The whole walk works by keyboard, and carries on as text where WebGL is missing.
 
 **$OPTI · OptiTrade AI**
 

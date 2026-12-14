@@ -53,6 +53,16 @@ stats = ["13 crates", "~30.8k lines of Rust", "247 tests", "9 risk gates", "15 a
 stack = ["Rust", "Tokio", "axum", "sqlx", "pgvector", "Claude", "Grafana"]
 
 [[positions]]
+key = "fwd"
+ticker = "FWD"
+name = "Forward Pass"
+status = "PRE-LAUNCH"
+tone = "cyan"
+tagline = "A 3D walk through the inside of a transformer: follow one sentence through a small model and operate each part as you reach it."
+stats = ["15 steps, one sentence", "a real forward pass, run in the browser", "every number labelled: illustrative, computed or cited", "works by keyboard, and without WebGL"]
+stack = ["React 19", "three.js", "TypeScript", "Vite", "Vitest", "Playwright + axe"]
+
+[[positions]]
 key = "opti"
 ticker = "OPTI"
 name = "OptiTrade AI"
