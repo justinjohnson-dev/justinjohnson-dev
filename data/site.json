@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T03:08:02.887464879Z",
+  "generated_at": "2026-12-14T05:02:54.883189322Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1239,
-    "commits": 794,
-    "prs_merged": 354,
+    "contributions": 1259,
+    "commits": 795,
+    "prs_merged": 357,
     "rounded": true
   },
   "composite": {
@@ -463,13 +463,13 @@
       [
         1797120000,
         602721.0,
-        614240.0,
+        614252.0,
         602721.0,
-        614240.0
+        614252.0
       ]
     ],
-    "last": 614240.0,
-    "pct4": 12.104570582770748,
+    "last": 614252.0,
+    "pct4": 12.106760695506802,
     "ipos": [
       [
         1795910400,
@@ -699,7 +699,7 @@
       ],
       [
         1797120000,
-        48
+        68
       ]
     ],
     "bands": [
@@ -1024,7 +1024,7 @@
           0.0,
           158.0,
           42900.0,
-          44783.0
+          44795.0
         ]
       }
     ],
@@ -1139,7 +1139,7 @@
       ],
       [
         1797120000,
-        2059
+        2069
       ]
     ]
   },
@@ -1165,17 +1165,17 @@
         "Vercel"
       ],
       "private": false,
-      "commits": 39,
-      "prs_merged": 29,
+      "commits": 40,
+      "prs_merged": 30,
       "rounded": false,
       "languages": [
         [
           "TypeScript",
-          852804
+          918472
         ],
         [
           "CSS",
-          49081
+          49152
         ],
         [
           "JavaScript",
@@ -1187,7 +1187,7 @@
         ]
       ],
       "created": "2026-12-05",
-      "pushed": "2026-12-14T03:07:30Z",
+      "pushed": "2026-12-14T05:02:20Z",
       "candles": [
         [
           1795910400,
@@ -1206,12 +1206,12 @@
         [
           1797120000,
           27859.0,
-          29742.0,
-          27561.0,
-          29444.0
+          29754.0,
+          27551.0,
+          29446.0
         ]
       ],
-      "last": 29444.0,
+      "last": 29446.0,
       "pct4": null
     },
     {
@@ -1488,9 +1488,9 @@
       "name": "Forward Pass",
       "status": "PRE-LAUNCH",
       "tone": "cyan",
-      "tagline": "A 3D walk through the inside of a transformer: follow one sentence through a small model and operate each part as you reach it.",
+      "tagline": "The transformer, for software engineers: follow one sentence through a model and operate each part.",
       "stats": [
-        "15 steps, one sentence",
+        "17 steps, one sentence",
         "a real forward pass, run in the browser",
         "every number labelled: illustrative, computed or cited",
         "works by keyboard, and without WebGL"
@@ -2139,13 +2139,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-14",
-      "contributions": 1239,
+      "contributions": 1259,
       "longest_streak": 11,
       "active_weeks": 32,
       "weeks_elapsed": 51,
-      "lines_added": 614240,
-      "lines_deleted": 140808,
-      "prs_merged": 354,
+      "lines_added": 614252,
+      "lines_deleted": 140818,
+      "prs_merged": 357,
       "prs_rounded": true,
       "segments": [
         {
@@ -2153,14 +2153,14 @@
           "ticker": "JDJ",
           "private": false,
           "listed": "2026-12-05",
-          "lines_added": 44783,
-          "lines_deleted": 15339,
-          "commits": 39,
-          "prs_merged": 29,
+          "lines_added": 44795,
+          "lines_deleted": 15349,
+          "commits": 40,
+          "prs_merged": 30,
           "rounded": false,
           "primary_language": "TypeScript",
-          "total_commits": 39,
-          "total_prs": 29
+          "total_commits": 40,
+          "total_prs": 30
         },
         {
           "key": "hrns",
@@ -2212,11 +2212,11 @@
           "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
-          "prs_merged": 17,
+          "prs_merged": 19,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
-          "total_prs": 17
+          "total_prs": 19
         }
       ],
       "best_week": {
@@ -2232,7 +2232,7 @@
       "languages": [
         [
           "TypeScript",
-          7661924
+          7727592
         ],
         [
           "Python",
@@ -2252,7 +2252,7 @@
         ],
         [
           "CSS",
-          81034
+          81105
         ],
         [
           "PowerShell",
@@ -2474,7 +2474,7 @@
         ],
         [
           1797120000,
-          434641
+          434643
         ]
       ]
     },
