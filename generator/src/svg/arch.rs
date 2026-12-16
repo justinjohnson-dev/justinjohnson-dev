@@ -245,7 +245,7 @@ pub fn harness() -> String {
         10.5,
         MUTED,
         "",
-        "13 crates · ~30.8k lines of Rust · Tokio · axum · sqlx · Postgres + pgvector · Claude / OpenAI",
+        "13 crates · ~37.8k lines of Rust · Tokio · axum · sqlx · Postgres + pgvector · Claude / OpenAI",
     );
     frame(
         900.0,

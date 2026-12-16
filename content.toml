@@ -49,7 +49,7 @@ name = "trading-harness"
 status = "SHADOW MODE"
 tone = "amber"
 tagline = "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides."
-stats = ["13 crates", "~30.8k lines of Rust", "247 tests", "9 risk gates", "15 agent tools, 1 can act"]
+stats = ["13 crates", "~37.8k lines of Rust", "378 tests", "9 risk gates", "15 agent tools, 1 can act"]
 stack = ["Rust", "Tokio", "axum", "sqlx", "pgvector", "Claude", "Grafana"]
 
 [[positions]]
@@ -59,7 +59,7 @@ name = "Forward Pass"
 status = "PRE-LAUNCH"
 tone = "cyan"
 tagline = "The transformer, for software engineers: follow one sentence through a model and operate each part."
-stats = ["19 steps, one sentence", "a real forward pass, run in the browser", "every number labelled: illustrative, computed or cited", "works by keyboard, and without WebGL"]
+stats = ["19 steps, one sentence", "a real forward pass, run in the browser", "every number labeled: illustrative, computed or cited", "works by keyboard, and without WebGL"]
 stack = ["React 19", "three.js", "TypeScript", "Vite", "Vitest", "Playwright + axe"]
 
 [[positions]]
@@ -68,7 +68,7 @@ ticker = "OPTI"
 name = "OptiTrade AI"
 status = "PERSONAL DESK"
 tone = "green"
-tagline = "My rules-based trading desk for options and futures. The math makes the calls; AI explains the results but never picks the trade."
+tagline = "My rules-based trading desk for options and futures. Written rules find the trades and I decide which to take; AI explains the results but never picks one."
 stats = ["8 strategies", "25 CME futures markets", "Black-Scholes deep scan", "nightly position trackers"]
 stack = ["Next.js 16", "Python", "MongoDB", "Claude", "Fly.io"]
 
