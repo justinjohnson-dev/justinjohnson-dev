@@ -68,7 +68,7 @@ ticker = "OPTI"
 name = "OptiTrade AI"
 status = "PERSONAL DESK"
 tone = "green"
-tagline = "My rules-based trading desk for options and futures. The math makes the calls; AI explains the results but never picks the trade."
+tagline = "My rules-based trading desk for options and futures. Written rules find the trades and I decide which to take; AI explains the results but never picks one."
 stats = ["8 strategies", "25 CME futures markets", "Black-Scholes deep scan", "nightly position trackers"]
 stack = ["Next.js 16", "Python", "MongoDB", "Claude", "Fly.io"]
 
