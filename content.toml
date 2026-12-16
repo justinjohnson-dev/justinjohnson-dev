@@ -59,7 +59,7 @@ name = "Forward Pass"
 status = "PRE-LAUNCH"
 tone = "cyan"
 tagline = "The transformer, for software engineers: follow one sentence through a model and operate each part."
-stats = ["17 steps, one sentence", "a real forward pass, run in the browser", "every number labelled: illustrative, computed or cited", "works by keyboard, and without WebGL"]
+stats = ["19 steps, one sentence", "a real forward pass, run in the browser", "every number labelled: illustrative, computed or cited", "works by keyboard, and without WebGL"]
 stack = ["React 19", "three.js", "TypeScript", "Vite", "Vitest", "Playwright + axe"]
 
 [[positions]]
