@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T17:23:56.027608478Z",
+  "generated_at": "2026-12-16T17:51:56.307117484Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1281,
+    "contributions": 1283,
     "commits": 837,
-    "prs_merged": 399,
+    "prs_merged": 400,
     "rounded": true
   },
   "composite": {
@@ -703,7 +703,7 @@
       ],
       [
         1797120000,
-        90
+        92
       ]
     ],
     "bands": [
@@ -1281,8 +1281,8 @@
       "tagline": "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides.",
       "stats": [
         "13 crates",
-        "~30.8k lines of Rust",
-        "247 tests",
+        "~37.8k lines of Rust",
+        "378 tests",
         "9 risk gates",
         "15 agent tools, 1 can act"
       ],
@@ -1550,7 +1550,7 @@
       "stats": [
         "19 steps, one sentence",
         "a real forward pass, run in the browser",
-        "every number labelled: illustrative, computed or cited",
+        "every number labeled: illustrative, computed or cited",
         "works by keyboard, and without WebGL"
       ],
       "stack": [
@@ -1614,7 +1614,7 @@
       "name": "OptiTrade AI",
       "status": "PERSONAL DESK",
       "tone": "green",
-      "tagline": "My rules-based trading desk for options and futures. The math makes the calls; AI explains the results but never picks the trade.",
+      "tagline": "My rules-based trading desk for options and futures. Written rules find the trades and I decide which to take; AI explains the results but never picks one.",
       "stats": [
         "8 strategies",
         "25 CME futures markets",
@@ -2233,13 +2233,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-16",
-      "contributions": 1281,
+      "contributions": 1283,
       "longest_streak": 14,
       "active_weeks": 32,
       "weeks_elapsed": 51,
       "lines_added": 628675,
       "lines_deleted": 143759,
-      "prs_merged": 399,
+      "prs_merged": 400,
       "prs_rounded": true,
       "segments": [
         {
@@ -2320,11 +2320,11 @@
           "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
-          "prs_merged": 20,
+          "prs_merged": 21,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
-          "total_prs": 20
+          "total_prs": 21
         }
       ],
       "best_week": {
