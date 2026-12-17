@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T18:36:01.449101066Z",
+  "generated_at": "2026-12-17T23:16:28.329791433Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -29,13 +29,9 @@
     }
   ],
   "market": {
-    "open": true,
-    "label": "MARKET OPEN",
+    "open": false,
+    "label": "MARKET CLOSED · opens Fri 09:30 ET",
     "sessions": [
-      {
-        "open": "2026-12-17T14:30:00Z",
-        "close": "2026-12-17T21:00:00Z"
-      },
       {
         "open": "2026-12-18T14:30:00Z",
         "close": "2026-12-18T21:00:00Z"
@@ -91,6 +87,10 @@
       {
         "open": "2027-01-08T14:30:00Z",
         "close": "2027-01-08T21:00:00Z"
+      },
+      {
+        "open": "2027-01-11T14:30:00Z",
+        "close": "2027-01-11T21:00:00Z"
       }
     ],
     "holidays": [
