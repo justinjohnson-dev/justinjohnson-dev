@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T02:27:02.404702910Z",
+  "generated_at": "2026-12-22T02:57:26.002329575Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1306,
+    "contributions": 1310,
     "commits": 850,
-    "prs_merged": 413,
+    "prs_merged": 414,
     "rounded": true
   },
   "composite": {
@@ -710,7 +710,7 @@
       ],
       [
         1797724800,
-        8
+        12
       ]
     ],
     "bands": [
@@ -1300,7 +1300,7 @@
     {
       "key": "hrns",
       "ticker": "HRNS",
-      "name": "trading-harness",
+      "name": "Irongate",
       "status": "SHADOW MODE",
       "tone": "amber",
       "tagline": "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides.",
@@ -2280,19 +2280,19 @@
   ],
   "annual": {
     "first_year": 2026,
-    "letter": "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. trading-harness put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. In December, jdjbuilds gave the whole portfolio a public home: a site built as a code editor, where every project is a file you can open. Thank you for your continued interest in my commits.",
+    "letter": "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. Irongate put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. In December, jdjbuilds gave the whole portfolio a public home: a site built as a code editor, where every project is a file you can open. Thank you for your continued interest in my commits.",
     "signature": "J. Johnson, Chief Executive Committer",
     "preliminary": {
       "year": 2026,
       "final": false,
       "through": "2026-12-22",
-      "contributions": 1306,
+      "contributions": 1310,
       "longest_streak": 15,
       "active_weeks": 33,
       "weeks_elapsed": 52,
       "lines_added": 641041,
       "lines_deleted": 146099,
-      "prs_merged": 413,
+      "prs_merged": 414,
       "prs_rounded": true,
       "segments": [
         {
@@ -2373,11 +2373,11 @@
           "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
-          "prs_merged": 21,
+          "prs_merged": 22,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
-          "total_prs": 21
+          "total_prs": 22
         }
       ],
       "best_week": {
