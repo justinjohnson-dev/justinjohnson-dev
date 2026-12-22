@@ -8,7 +8,7 @@
   <img src="assets/hero.svg" width="100%" alt="JUSTIN JOHNSON. Software engineer building agentic trading systems. A terminal types an agent trace: scan, research, thesis and exit plan, nine risk gates, a shadow fill. A ticker tape scrolls live stats from my private repos.">
 </p>
 
-<a href="https://jdjbuilds.dev"><img src="assets/board.svg" width="100%" alt="Open positions, five private repos, aggregates only. $JDJ jdjbuilds, live site (featured): my portfolio site, built as a code editor. $HRNS trading-harness, shadow mode: a Rust agent harness where the LLM proposes and a deterministic risk engine decides. $FWD Forward Pass, pre-launch: a 3D walk through the inside of a transformer. $OPTI OptiTrade AI, personal desk: a rules-based options and futures desk. $NEST Project Nest, invite-only: a private family journal. Each row shows weekly candles of lines, all files. Links to jdjbuilds.dev."></a>
+<a href="https://jdjbuilds.dev"><img src="assets/board.svg" width="100%" alt="Open positions, five private repos, aggregates only. $JDJ jdjbuilds, live site (featured): my portfolio site, built as a code editor. $HRNS Irongate, shadow mode: a Rust agent harness where the LLM proposes and a deterministic risk engine decides. $FWD Forward Pass, pre-launch: a 3D walk through the inside of a transformer. $OPTI OptiTrade AI, personal desk: a rules-based options and futures desk. $NEST Project Nest, invite-only: a private family journal. Each row shows weekly candles of lines, all files. Links to jdjbuilds.dev."></a>
 
 <details>
 <summary><samp>how each position works</samp></summary>
@@ -21,7 +21,7 @@
 - **One rule across the projects.** The model proposes; deterministic code decides.
 - **Checked like a product.** Typecheck, lint and unit tests on every commit, plus Playwright end-to-end tests with axe accessibility checks.
 
-**$HRNS · trading-harness**
+**$HRNS · Irongate**
 
 <img src="assets/arch/hrns.svg" width="100%" alt="$HRNS architecture diagram">
 

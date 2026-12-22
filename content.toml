@@ -45,7 +45,7 @@ stack = ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Vercel"]
 [[positions]]
 key = "hrns"
 ticker = "HRNS"
-name = "trading-harness"
+name = "Irongate"
 status = "SHADOW MODE"
 tone = "amber"
 tagline = "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides."
@@ -88,4 +88,4 @@ stack = ["Next.js 16", "React 19", "Three.js", "Neon Postgres", "Vercel"]
 [annual]
 first_year = 2026
 signature = "J. Johnson, Chief Executive Committer"
-letter = "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. trading-harness put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. In December, jdjbuilds gave the whole portfolio a public home: a site built as a code editor, where every project is a file you can open. Thank you for your continued interest in my commits."
+letter = "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. Irongate put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. In December, jdjbuilds gave the whole portfolio a public home: a site built as a code editor, where every project is a file you can open. Thank you for your continued interest in my commits."
