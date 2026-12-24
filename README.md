@@ -5,7 +5,7 @@
 -->
 
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="JUSTIN JOHNSON. Software engineer building agentic trading systems. A terminal types an agent trace: scan, research, thesis and exit plan, nine risk gates, a shadow fill. A ticker tape scrolls live stats from my private repos.">
+  <img src="assets/hero.svg" width="100%" alt="JUSTIN JOHNSON. Software engineer building agentic trading systems. A terminal types an agent trace: scan, research, thesis and exit plan, ten risk gates, a shadow fill. A ticker tape scrolls live stats from my private repos.">
 </p>
 
 <a href="https://jdjbuilds.dev"><img src="assets/board.svg" width="100%" alt="Open positions, five private repos, aggregates only. $JDJ jdjbuilds, live site (featured): my portfolio site, built as a code editor. $HRNS Irongate, shadow mode: a Rust agent harness where the LLM proposes and a deterministic risk engine decides. $FWD Forward Pass, pre-launch: a 3D walk through the inside of a transformer. $OPTI OptiTrade AI, personal desk: a rules-based options and futures desk. $NEST Project Nest, invite-only: a private family journal. Each row shows weekly candles of lines, all files. Links to jdjbuilds.dev."></a>
@@ -25,7 +25,7 @@
 
 <img src="assets/arch/hrns.svg" width="100%" alt="$HRNS architecture diagram">
 
-- **The LLM never places an order.** Its one acting tool, `propose_order`, emits an intent that must carry a structured thesis and exit plan. A separate engine with no LLM checks it against nine risk gates, a kill switch and optional human approval.
+- **The LLM never places an order.** Its one acting tool, `propose_order`, emits an intent that must carry a structured thesis and exit plan. A separate engine with no LLM checks it against ten risk gates, a kill switch and optional human approval.
 - **A cheap funnel in front of expensive attention.** Numeric scans of the whole US market find *where* the action is; the model only decides *whether* it's a trade.
 - **It learns, with a human in the loop.** Outcomes score memories, recurring patterns become lessons, and a nightly "dreaming" pass drafts new skills that go live only after I approve them.
 - **Shadow mode by default.** Every decision is scored against baselines before any of it touches real money.

@@ -101,7 +101,7 @@ pub fn harness() -> String {
         title: "scan funnel",
         lines: &[
             "daily price/volume",
-            "  ~10k US tickers",
+            "  ~11k US tickers",
             "evening options flow",
             "  ~750 chains",
             "cheap math · no LLM",
@@ -195,7 +195,7 @@ pub fn harness() -> String {
         h: 136.0,
         title: "trading-core",
         lines: &[
-            "9 risk gates",
+            "10 risk gates",
             "kill switch",
             "optional human approval",
             "order state machine",
@@ -245,7 +245,7 @@ pub fn harness() -> String {
         10.5,
         MUTED,
         "",
-        "13 crates · ~37.8k lines of Rust · Tokio · axum · sqlx · Postgres + pgvector · Claude / OpenAI",
+        "13 crates · ~42.4k lines of Rust · Tokio · axum · sqlx · Postgres + pgvector · Claude / OpenAI",
     );
     frame(
         900.0,
