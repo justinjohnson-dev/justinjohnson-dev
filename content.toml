@@ -22,7 +22,7 @@ text = "news · chains · memory → thesis + exit plan"
 
 [[trace]]
 tag = "risk"
-text = "9/9 gates passed · kill switch armed"
+text = "10/10 gates passed · kill switch armed"
 
 [[trace]]
 tag = "fill"
@@ -49,7 +49,7 @@ name = "Irongate"
 status = "SHADOW MODE"
 tone = "amber"
 tagline = "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides."
-stats = ["13 crates", "~37.8k lines of Rust", "378 tests", "9 risk gates", "15 agent tools, 1 can act"]
+stats = ["13 crates", "~42.4k lines of Rust", "452 tests", "10 risk gates", "15 agent tools, 1 can act"]
 stack = ["Rust", "Tokio", "axum", "sqlx", "pgvector", "Claude", "Grafana"]
 
 [[positions]]
