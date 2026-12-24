@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T19:38:23.412941163Z",
+  "generated_at": "2026-12-24T20:52:56.900395248Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -21,7 +21,7 @@
     },
     {
       "tag": "risk",
-      "text": "9/9 gates passed · kill switch armed"
+      "text": "10/10 gates passed · kill switch armed"
     },
     {
       "tag": "fill",
@@ -117,9 +117,9 @@
     ]
   },
   "totals": {
-    "contributions": 1415,
+    "contributions": 1418,
     "commits": 853,
-    "prs_merged": 417,
+    "prs_merged": 418,
     "rounded": true
   },
   "composite": {
@@ -710,7 +710,7 @@
       ],
       [
         1797724800,
-        117
+        120
       ]
     ],
     "bands": [
@@ -1306,9 +1306,9 @@
       "tagline": "A self-hosted Rust agent harness for trading. The LLM researches and proposes; a deterministic risk engine with no LLM decides.",
       "stats": [
         "13 crates",
-        "~37.8k lines of Rust",
-        "378 tests",
-        "9 risk gates",
+        "~42.4k lines of Rust",
+        "452 tests",
+        "10 risk gates",
         "15 agent tools, 1 can act"
       ],
       "stack": [
@@ -2286,13 +2286,13 @@
       "year": 2026,
       "final": false,
       "through": "2026-12-24",
-      "contributions": 1415,
+      "contributions": 1418,
       "longest_streak": 15,
       "active_weeks": 33,
       "weeks_elapsed": 52,
       "lines_added": 642265,
       "lines_deleted": 146446,
-      "prs_merged": 417,
+      "prs_merged": 418,
       "prs_rounded": true,
       "segments": [
         {
@@ -2373,11 +2373,11 @@
           "lines_added": 38793,
           "lines_deleted": 2,
           "commits": 3,
-          "prs_merged": 22,
+          "prs_merged": 23,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
-          "total_prs": 22
+          "total_prs": 23
         }
       ],
       "best_week": {
