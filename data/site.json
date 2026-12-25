@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T23:51:22.788997995Z",
+  "generated_at": "2026-12-25T14:00:36.294204393Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -30,7 +30,7 @@
   ],
   "market": {
     "open": false,
-    "label": "MARKET CLOSED · opens Mon 09:30 ET",
+    "label": "MARKET CLOSED (holiday) · opens Mon 09:30 ET",
     "sessions": [
       {
         "open": "2026-12-28T14:30:00Z",
@@ -2285,7 +2285,7 @@
     "preliminary": {
       "year": 2026,
       "final": false,
-      "through": "2026-12-24",
+      "through": "2026-12-25",
       "contributions": 1418,
       "longest_streak": 15,
       "active_weeks": 33,
