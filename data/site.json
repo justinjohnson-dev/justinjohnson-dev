@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T01:00:43.132138274Z",
+  "generated_at": "2026-12-30T14:31:06.191940529Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -29,8 +29,8 @@
     }
   ],
   "market": {
-    "open": false,
-    "label": "MARKET CLOSED · opens Wed 09:30 ET",
+    "open": true,
+    "label": "MARKET OPEN",
     "sessions": [
       {
         "open": "2026-12-30T14:30:00Z",
