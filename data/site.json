@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T20:39:32.358890286Z",
+  "generated_at": "2027-01-01T01:01:43.247995049Z",
   "profile": {
     "login": "justinjohnson-dev",
     "name": "JUSTIN JOHNSON",
@@ -29,13 +29,9 @@
     }
   ],
   "market": {
-    "open": true,
-    "label": "MARKET OPEN",
+    "open": false,
+    "label": "MARKET CLOSED · opens Mon 09:30 ET",
     "sessions": [
-      {
-        "open": "2026-12-31T14:30:00Z",
-        "close": "2026-12-31T21:00:00Z"
-      },
       {
         "open": "2027-01-04T14:30:00Z",
         "close": "2027-01-04T21:00:00Z"
@@ -91,6 +87,10 @@
       {
         "open": "2027-01-22T14:30:00Z",
         "close": "2027-01-22T21:00:00Z"
+      },
+      {
+        "open": "2027-01-25T14:30:00Z",
+        "close": "2027-01-25T21:00:00Z"
       }
     ],
     "holidays": [
@@ -2332,16 +2332,16 @@
     "letter": "2026 was the year I started building the trading tools I actually use. OptiTrade grew from a fresh Next.js app into a nightly desk running eight strategies. Irongate put an LLM in front of the market and a deterministic engine between it and the order book. A private family project shipped quietly alongside both. In December, jdjbuilds gave the whole portfolio a public home: a site built as a code editor, where every project is a file you can open. Thank you for your continued interest in my commits.",
     "signature": "J. Johnson, Chief Executive Committer",
     "preliminary": {
-      "year": 2026,
+      "year": 2027,
       "final": false,
-      "through": "2026-12-31",
-      "contributions": 1418,
-      "longest_streak": 15,
-      "active_weeks": 33,
-      "weeks_elapsed": 53,
-      "lines_added": 642265,
-      "lines_deleted": 146446,
-      "prs_merged": 418,
+      "through": "2027-01-01",
+      "contributions": 0,
+      "longest_streak": 0,
+      "active_weeks": 0,
+      "weeks_elapsed": 1,
+      "lines_added": 0,
+      "lines_deleted": 0,
+      "prs_merged": 0,
       "prs_rounded": true,
       "segments": [
         {
@@ -2349,10 +2349,10 @@
           "ticker": "JDJ",
           "private": false,
           "listed": "2026-12-05",
-          "lines_added": 50111,
-          "lines_deleted": 17145,
-          "commits": 51,
-          "prs_merged": 41,
+          "lines_added": 0,
+          "lines_deleted": 0,
+          "commits": 0,
+          "prs_merged": 0,
           "rounded": false,
           "primary_language": "TypeScript",
           "total_commits": 51,
@@ -2363,10 +2363,10 @@
           "ticker": "HRNS",
           "private": false,
           "listed": "2026-06-09",
-          "lines_added": 73941,
-          "lines_deleted": 11413,
-          "commits": 53,
-          "prs_merged": 51,
+          "lines_added": 0,
+          "lines_deleted": 0,
+          "commits": 0,
+          "prs_merged": 0,
           "rounded": false,
           "primary_language": "Rust",
           "total_commits": 53,
@@ -2377,10 +2377,10 @@
           "ticker": "FWD",
           "private": false,
           "listed": "2026-12-06",
-          "lines_added": 14541,
-          "lines_deleted": 2944,
-          "commits": 41,
-          "prs_merged": 40,
+          "lines_added": 0,
+          "lines_deleted": 0,
+          "commits": 0,
+          "prs_merged": 0,
           "rounded": false,
           "primary_language": "TypeScript",
           "total_commits": 41,
@@ -2391,10 +2391,10 @@
           "ticker": "OPTI",
           "private": false,
           "listed": "2026-01-16",
-          "lines_added": 402386,
-          "lines_deleted": 101321,
-          "commits": 250,
-          "prs_merged": 229,
+          "lines_added": 0,
+          "lines_deleted": 0,
+          "commits": 0,
+          "prs_merged": 0,
           "rounded": false,
           "primary_language": "TypeScript",
           "total_commits": 250,
@@ -2405,10 +2405,10 @@
           "ticker": "NEST",
           "private": false,
           "listed": "2026-07-07",
-          "lines_added": 62493,
-          "lines_deleted": 13621,
-          "commits": 455,
-          "prs_merged": 34,
+          "lines_added": 0,
+          "lines_deleted": 0,
+          "commits": 0,
+          "prs_merged": 0,
           "rounded": false,
           "primary_language": "TypeScript",
           "total_commits": 455,
@@ -2419,26 +2419,18 @@
           "ticker": "OTHER",
           "private": false,
           "listed": null,
-          "lines_added": 38793,
-          "lines_deleted": 2,
-          "commits": 3,
-          "prs_merged": 23,
+          "lines_added": 0,
+          "lines_deleted": 0,
+          "commits": 0,
+          "prs_merged": 0,
           "rounded": true,
           "primary_language": "TypeScript",
           "total_commits": 3,
           "total_prs": 23
         }
       ],
-      "best_week": {
-        "ticker": "OPTI",
-        "week": 1787443200,
-        "lines": 58234
-      },
-      "largest_restructuring": {
-        "ticker": "OPTI",
-        "week": 1788048000,
-        "lines": 64806
-      },
+      "best_week": null,
+      "largest_restructuring": null,
       "languages": [
         [
           "TypeScript",
@@ -2485,217 +2477,374 @@
           4002
         ]
       ],
-      "cumulative": [
-        [
-          1767484800,
-          0
-        ],
-        [
-          1768089600,
-          321
-        ],
-        [
-          1768694400,
-          321
-        ],
-        [
-          1769299200,
-          321
-        ],
-        [
-          1769904000,
-          321
-        ],
-        [
-          1770508800,
-          321
-        ],
-        [
-          1771113600,
-          321
-        ],
-        [
-          1771718400,
-          321
-        ],
-        [
-          1772323200,
-          321
-        ],
-        [
-          1772928000,
-          32794
-        ],
-        [
-          1773532800,
-          40989
-        ],
-        [
-          1774137600,
-          52673
-        ],
-        [
-          1774742400,
-          71944
-        ],
-        [
-          1775347200,
-          88970
-        ],
-        [
-          1775952000,
-          88678
-        ],
-        [
-          1776556800,
-          91164
-        ],
-        [
-          1777161600,
-          91164
-        ],
-        [
-          1777766400,
-          91164
-        ],
-        [
-          1778371200,
-          91454
-        ],
-        [
-          1778976000,
-          91454
-        ],
-        [
-          1779580800,
-          91454
-        ],
-        [
-          1780185600,
-          91454
-        ],
-        [
-          1780790400,
-          118082
-        ],
-        [
-          1781395200,
-          132932
-        ],
-        [
-          1782000000,
-          132677
-        ],
-        [
-          1782604800,
-          132677
-        ],
-        [
-          1783209600,
-          132714
-        ],
-        [
-          1783814400,
-          132714
-        ],
-        [
-          1784419200,
-          132714
-        ],
-        [
-          1785024000,
-          169617
-        ],
-        [
-          1785628800,
-          175348
-        ],
-        [
-          1786233600,
-          176804
-        ],
-        [
-          1786838400,
-          221604
-        ],
-        [
-          1787443200,
-          280817
-        ],
-        [
-          1788048000,
-          256273
-        ],
-        [
-          1788652800,
-          287241
-        ],
-        [
-          1789257600,
-          334093
-        ],
-        [
-          1789862400,
-          371077
-        ],
-        [
-          1790467200,
-          379754
-        ],
-        [
-          1791072000,
-          389034
-        ],
-        [
-          1791676800,
-          389034
-        ],
-        [
-          1792281600,
-          389034
-        ],
-        [
-          1792886400,
-          389034
-        ],
-        [
-          1793491200,
-          389509
-        ],
-        [
-          1794096000,
-          389509
-        ],
-        [
-          1794700800,
-          391050
-        ],
-        [
-          1795305600,
-          391452
-        ],
-        [
-          1795910400,
-          395688
-        ],
-        [
-          1796515200,
-          428072
-        ],
-        [
-          1797120000,
-          449574
-        ],
-        [
-          1797724800,
-          457028
-        ],
-        [
-          1798329600,
-          457028
-        ]
-      ]
+      "cumulative": []
     },
-    "finals": []
+    "finals": [
+      {
+        "year": 2026,
+        "final": true,
+        "through": "2026-12-31",
+        "contributions": 1418,
+        "longest_streak": 15,
+        "active_weeks": 33,
+        "weeks_elapsed": 53,
+        "lines_added": 642265,
+        "lines_deleted": 146446,
+        "prs_merged": 418,
+        "prs_rounded": true,
+        "segments": [
+          {
+            "key": "jdj",
+            "ticker": "JDJ",
+            "private": false,
+            "listed": "2026-12-05",
+            "lines_added": 50111,
+            "lines_deleted": 17145,
+            "commits": 51,
+            "prs_merged": 41,
+            "rounded": false,
+            "primary_language": "TypeScript",
+            "total_commits": 51,
+            "total_prs": 41
+          },
+          {
+            "key": "hrns",
+            "ticker": "HRNS",
+            "private": false,
+            "listed": "2026-06-09",
+            "lines_added": 73941,
+            "lines_deleted": 11413,
+            "commits": 53,
+            "prs_merged": 51,
+            "rounded": false,
+            "primary_language": "Rust",
+            "total_commits": 53,
+            "total_prs": 51
+          },
+          {
+            "key": "fwd",
+            "ticker": "FWD",
+            "private": false,
+            "listed": "2026-12-06",
+            "lines_added": 14541,
+            "lines_deleted": 2944,
+            "commits": 41,
+            "prs_merged": 40,
+            "rounded": false,
+            "primary_language": "TypeScript",
+            "total_commits": 41,
+            "total_prs": 40
+          },
+          {
+            "key": "opti",
+            "ticker": "OPTI",
+            "private": false,
+            "listed": "2026-01-16",
+            "lines_added": 402386,
+            "lines_deleted": 101321,
+            "commits": 250,
+            "prs_merged": 229,
+            "rounded": false,
+            "primary_language": "TypeScript",
+            "total_commits": 250,
+            "total_prs": 229
+          },
+          {
+            "key": "nest",
+            "ticker": "NEST",
+            "private": false,
+            "listed": "2026-07-07",
+            "lines_added": 62493,
+            "lines_deleted": 13621,
+            "commits": 455,
+            "prs_merged": 34,
+            "rounded": false,
+            "primary_language": "TypeScript",
+            "total_commits": 455,
+            "total_prs": 34
+          },
+          {
+            "key": "other",
+            "ticker": "OTHER",
+            "private": false,
+            "listed": null,
+            "lines_added": 38793,
+            "lines_deleted": 2,
+            "commits": 3,
+            "prs_merged": 23,
+            "rounded": true,
+            "primary_language": "TypeScript",
+            "total_commits": 3,
+            "total_prs": 23
+          }
+        ],
+        "best_week": {
+          "ticker": "OPTI",
+          "week": 1787443200,
+          "lines": 58234
+        },
+        "largest_restructuring": {
+          "ticker": "OPTI",
+          "week": 1788048000,
+          "lines": 64806
+        },
+        "languages": [
+          [
+            "TypeScript",
+            8273290
+          ],
+          [
+            "Python",
+            3669320
+          ],
+          [
+            "Rust",
+            1667851
+          ],
+          [
+            "JavaScript",
+            559357
+          ],
+          [
+            "HTML",
+            256197
+          ],
+          [
+            "CSS",
+            118911
+          ],
+          [
+            "PowerShell",
+            27615
+          ],
+          [
+            "Just",
+            8382
+          ],
+          [
+            "Shell",
+            6642
+          ],
+          [
+            "Dockerfile",
+            4376
+          ],
+          [
+            "Makefile",
+            4002
+          ]
+        ],
+        "cumulative": [
+          [
+            1767484800,
+            0
+          ],
+          [
+            1768089600,
+            321
+          ],
+          [
+            1768694400,
+            321
+          ],
+          [
+            1769299200,
+            321
+          ],
+          [
+            1769904000,
+            321
+          ],
+          [
+            1770508800,
+            321
+          ],
+          [
+            1771113600,
+            321
+          ],
+          [
+            1771718400,
+            321
+          ],
+          [
+            1772323200,
+            321
+          ],
+          [
+            1772928000,
+            32794
+          ],
+          [
+            1773532800,
+            40989
+          ],
+          [
+            1774137600,
+            52673
+          ],
+          [
+            1774742400,
+            71944
+          ],
+          [
+            1775347200,
+            88970
+          ],
+          [
+            1775952000,
+            88678
+          ],
+          [
+            1776556800,
+            91164
+          ],
+          [
+            1777161600,
+            91164
+          ],
+          [
+            1777766400,
+            91164
+          ],
+          [
+            1778371200,
+            91454
+          ],
+          [
+            1778976000,
+            91454
+          ],
+          [
+            1779580800,
+            91454
+          ],
+          [
+            1780185600,
+            91454
+          ],
+          [
+            1780790400,
+            118082
+          ],
+          [
+            1781395200,
+            132932
+          ],
+          [
+            1782000000,
+            132677
+          ],
+          [
+            1782604800,
+            132677
+          ],
+          [
+            1783209600,
+            132714
+          ],
+          [
+            1783814400,
+            132714
+          ],
+          [
+            1784419200,
+            132714
+          ],
+          [
+            1785024000,
+            169617
+          ],
+          [
+            1785628800,
+            175348
+          ],
+          [
+            1786233600,
+            176804
+          ],
+          [
+            1786838400,
+            221604
+          ],
+          [
+            1787443200,
+            280817
+          ],
+          [
+            1788048000,
+            256273
+          ],
+          [
+            1788652800,
+            287241
+          ],
+          [
+            1789257600,
+            334093
+          ],
+          [
+            1789862400,
+            371077
+          ],
+          [
+            1790467200,
+            379754
+          ],
+          [
+            1791072000,
+            389034
+          ],
+          [
+            1791676800,
+            389034
+          ],
+          [
+            1792281600,
+            389034
+          ],
+          [
+            1792886400,
+            389034
+          ],
+          [
+            1793491200,
+            389509
+          ],
+          [
+            1794096000,
+            389509
+          ],
+          [
+            1794700800,
+            391050
+          ],
+          [
+            1795305600,
+            391452
+          ],
+          [
+            1795910400,
+            395688
+          ],
+          [
+            1796515200,
+            428072
+          ],
+          [
+            1797120000,
+            449574
+          ],
+          [
+            1797724800,
+            457028
+          ],
+          [
+            1798329600,
+            457028
+          ]
+        ]
+      }
+    ]
   }
 }
